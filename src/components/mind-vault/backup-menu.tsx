@@ -36,7 +36,8 @@ export function BackupMenu() {
   const [pendingFile, setPendingFile] = React.useState<File | null>(null)
 
   function handleExport() {
-    // Trigger a browser download. The server sets Content-Disposition: attachment.
+    // This API response is a file download, not an internal page navigation.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.href = '/api/backup/export'
     toast.success(t('backup.exportStarted'), {
       description: t('backup.exportDesc'),
