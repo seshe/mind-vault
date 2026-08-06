@@ -1,0 +1,32 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment and credentials
+.env*
+!.env.example
+*.pem
+
+# Local SQLite data
+/db/*.db
+/db/*.db-journal
+/db/*.db-shm
+/db/*.db-wal
+
+# Logs
+*.log
+
+# Editors, operating systems, and local tooling
+.DS_Store
+.idea/
+.vscode/
+.vercel/
+*.local
+
+# Generated Prisma Client
+/src/generated/prisma/

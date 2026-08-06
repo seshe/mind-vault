@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Note {
+  id          String   @id @default(cuid())
+  title       String
+  content     String
+  contentIv   String?
+  description String?
+  type        String
+  summary     String?
+  tags        String   @default("[]")
+  keywords    String   @default("[]")
+  isSensitive Boolean  @default(false)
+  reason      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  collections NoteCollection[]
+
+  @@index([type])
+  @@index([isSensitive])
+  @@index([createdAt])
+}
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model Collection {
+  id        String           @id @default(cuid())
+  name      String
+  position  Int              @default(0)
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  notes     NoteCollection[]
+
+  @@index([position])
+}
+
+model NoteCollection {
+  noteId       String
+  collectionId String
+  addedAt      DateTime @default(now())
+
+  note       Note       @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  collection Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+
+  @@id([noteId, collectionId])
+  @@index([collectionId])
+}

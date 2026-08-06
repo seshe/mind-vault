@@ -1,0 +1,15 @@
+.git
+.github
+node_modules
+.next
+out
+build
+coverage
+.env
+.env.*
+db
+*.log
+*.tsbuildinfo
+README*.md
+SECURITY.md
+docs/screenshots

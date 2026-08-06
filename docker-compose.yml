@@ -1,0 +1,62 @@
+# Mind Vault — Docker Compose.
+#
+# Supported first start:
+#   ./install.sh --docker
+#
+# The installer creates .env and bun.lock before invoking Docker Compose.
+#
+# Then open http://localhost:3000. The database (db/) and your .env persist
+# on the host so they survive container rebuilds.
+#
+# ─── Networking: host mode ─────────────────────────────────────────────────
+# This service uses `network_mode: host` — the container shares the host's
+# network namespace. This is the SIMPLEST way to reach a local LLM
+# (FastFlowLM / Ollama / LM Studio) that listens on 127.0.0.1 on the host.
+# With the default bridge network, "localhost" inside the container refers to
+# the container itself, and host.docker.internal (→ 172.17.0.1) is refused by
+# servers bound to 127.0.0.1 only. Host mode makes `http://localhost:52625/v1`
+# inside the container == `http://localhost:52625/v1` on the host.
+#
+# Trade-offs:
+#   • `ports:` is ignored under host mode. The application is explicitly bound
+#     to 127.0.0.1, so the UI remains local to the host.
+#   • The container can access the host network; use this only for a trusted
+#     personal workstation.
+#
+# If you prefer bridge isolation, switch `network_mode` to `bridge`, restore
+# `ports: ["3000:3000"]`, and use http://host.docker.internal:<port>/v1 — but
+# then your LLM server must listen on 0.0.0.0 (not just 127.0.0.1).
+
+services:
+  mind-vault:
+    build: .
+    image: mind-vault:latest
+    container_name: mind-vault
+    restart: unless-stopped
+    # Host network: container shares the host's network so `localhost:<port>`
+    # inside == localhost:<port> on the host. Lets the app reach FastFlowLM /
+    # Ollama / LM Studio that bind to 127.0.0.1 without extra gateway config.
+    network_mode: host
+    volumes:
+      # Persistent SQLite database (notes + settings + encrypted secrets).
+      - ./db:/app/db
+    # Load the encryption key and LLM settings as actual environment values.
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      # CRITICAL: override DATABASE_URL from .env (which has a HOST path like
+      # /home/user/mind-vault/db/custom.db). Inside the container the DB lives
+      # at /app/db/custom.db (the volume mount target). Without this override,
+      # the application cannot find the mounted database.
+      - DATABASE_URL=file:/app/db/custom.db
+      # Even with host networking, expose the web UI only on host loopback.
+      - HOSTNAME=127.0.0.1
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/notes').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

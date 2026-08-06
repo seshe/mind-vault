@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded square background -->
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <!-- Shield outline (security) -->
+  <path d="M32 12 L50 18 L50 34 C50 44 42 50 32 54 C22 50 14 44 14 34 L14 18 Z"
+        fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" opacity="0.9"/>
+  <!-- Brain (mind) — two hemispheres with gyri suggestion -->
+  <g fill="#ffffff" opacity="0.95">
+    <!-- Left hemisphere -->
+    <path d="M29 22 C26 22 24 24 24 27 C22 27 20 29 20 32 C20 34 21 36 23 37 C22 39 23 41 25 42 C25 44 27 45 29 44 L29 22 Z"/>
+    <!-- Right hemisphere -->
+    <path d="M35 22 C38 22 40 24 40 27 C42 27 44 29 44 32 C44 34 43 36 41 37 C42 39 41 41 39 42 C39 44 37 45 35 44 L35 22 Z"/>
+    <!-- Center division -->
+    <line x1="32" y1="22" x2="32" y2="44" stroke="#10b981" stroke-width="1.2"/>
+  </g>
+  <!-- Gyri detail lines (brain folds) -->
+  <g stroke="#10b981" stroke-width="0.8" fill="none" opacity="0.5" stroke-linecap="round">
+    <path d="M25 27 Q27 28 27 30"/>
+    <path d="M23 32 Q25 33 26 35"/>
+    <path d="M39 27 Q37 28 37 30"/>
+    <path d="M41 32 Q39 33 38 35"/>
+  </g>
+</svg>
