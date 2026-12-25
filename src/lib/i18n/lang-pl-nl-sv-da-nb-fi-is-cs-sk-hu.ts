@@ -286,6 +286,8 @@ export const pl = {
   "backup.importError": "Błąd importu",
   "backup.ariaLabel": "Kopia zapasowa",
   "backup.skippedSuffix": ", pominięto {count}",
+  "backup.duplicatesSuffix": ", już istnieją: {count}",
+  "backup.wrongKeySuffix": ", zaszyfrowane innym kluczem: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Język",
@@ -579,6 +581,8 @@ export const nl = {
   "backup.importError": "Importfout",
   "backup.ariaLabel": "Back-up",
   "backup.skippedSuffix": ", {count} overgeslagen",
+  "backup.duplicatesSuffix": ", al aanwezig: {count}",
+  "backup.wrongKeySuffix": ", versleuteld met een andere sleutel: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Taal",
@@ -872,6 +876,8 @@ export const sv = {
   "backup.importError": "Importfel",
   "backup.ariaLabel": "Säkerhetskopiering",
   "backup.skippedSuffix": ", hoppade över {count}",
+  "backup.duplicatesSuffix": ", finns redan: {count}",
+  "backup.wrongKeySuffix": ", krypterade med en annan nyckel: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Språk",
@@ -1165,6 +1171,8 @@ export const da = {
   "backup.importError": "Importfejl",
   "backup.ariaLabel": "Backup",
   "backup.skippedSuffix": ", sprang {count} over",
+  "backup.duplicatesSuffix": ", findes allerede: {count}",
+  "backup.wrongKeySuffix": ", krypteret med en anden nøgle: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Sprog",
@@ -1458,6 +1466,8 @@ export const nb = {
   "backup.importError": "Importfeil",
   "backup.ariaLabel": "Sikkerhetskopi",
   "backup.skippedSuffix": ", hoppet over {count}",
+  "backup.duplicatesSuffix": ", finnes allerede: {count}",
+  "backup.wrongKeySuffix": ", kryptert med en annen nøkkel: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Språk",
@@ -1751,6 +1761,8 @@ export const fi = {
   "backup.importError": "Tuontivirhe",
   "backup.ariaLabel": "Varmuuskopio",
   "backup.skippedSuffix": ", ohitettu {count}",
+  "backup.duplicatesSuffix": ", jo olemassa: {count}",
+  "backup.wrongKeySuffix": ", salattu eri avaimella: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Kieli",
@@ -2044,6 +2056,8 @@ export const is = {
   "backup.importError": "Innflutningsvilla",
   "backup.ariaLabel": "Öryggisafrit",
   "backup.skippedSuffix": ", sleppt {count}",
+  "backup.duplicatesSuffix": ", þegar til staðar: {count}",
+  "backup.wrongKeySuffix": ", dulkóðað með öðrum lykli: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Tungumál",
@@ -2337,6 +2351,8 @@ export const cs = {
   "backup.importError": "Chyba importu",
   "backup.ariaLabel": "Záloha",
   "backup.skippedSuffix": ", přeskočeno {count}",
+  "backup.duplicatesSuffix": ", již existuje: {count}",
+  "backup.wrongKeySuffix": ", zašifrováno jiným klíčem: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Jazyk",
@@ -2630,6 +2646,8 @@ export const sk = {
   "backup.importError": "Chyba importu",
   "backup.ariaLabel": "Záloha",
   "backup.skippedSuffix": ", preskočených {count}",
+  "backup.duplicatesSuffix": ", už existuje: {count}",
+  "backup.wrongKeySuffix": ", zašifrované iným kľúčom: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Jazyk",
@@ -2923,6 +2941,8 @@ export const hu = {
   "backup.importError": "Importálási hiba",
   "backup.ariaLabel": "Biztonsági mentés",
   "backup.skippedSuffix": ", {count} kihagyva",
+  "backup.duplicatesSuffix": ", már létezik: {count}",
+  "backup.wrongKeySuffix": ", más kulccsal titkosítva: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Nyelv",

@@ -292,6 +292,8 @@ export const ro = {
   "backup.importError": "Eroare import",
   "backup.ariaLabel": "Backup",
   "backup.skippedSuffix": ", sărite {count}",
+  "backup.duplicatesSuffix": ", deja existente: {count}",
+  "backup.wrongKeySuffix": ", criptate cu altă cheie: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Limbă",
@@ -585,6 +587,8 @@ export const bg = {
   "backup.importError": "Грешка при импорта",
   "backup.ariaLabel": "Backup",
   "backup.skippedSuffix": ", пропуснати {count}",
+  "backup.duplicatesSuffix": ", вече съществуват: {count}",
+  "backup.wrongKeySuffix": ", шифровани с друг ключ: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Език",
@@ -878,6 +882,8 @@ export const hr = {
   "backup.importError": "Greška pri uvozu",
   "backup.ariaLabel": "Backup",
   "backup.skippedSuffix": ", preskočeno {count}",
+  "backup.duplicatesSuffix": ", već postoji: {count}",
+  "backup.wrongKeySuffix": ", šifrirano drugim ključem: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Jezik",
@@ -1171,6 +1177,8 @@ export const sr = {
   "backup.importError": "Greška pri uvozu",
   "backup.ariaLabel": "Backup",
   "backup.skippedSuffix": ", preskočeno {count}",
+  "backup.duplicatesSuffix": ", већ постоји: {count}",
+  "backup.wrongKeySuffix": ", шифровано другим кључем: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Jezik",
@@ -1464,6 +1472,8 @@ export const bs = {
   "backup.importError": "Greška pri uvozu",
   "backup.ariaLabel": "Backup",
   "backup.skippedSuffix": ", preskočeno {count}",
+  "backup.duplicatesSuffix": ", već postoji: {count}",
+  "backup.wrongKeySuffix": ", šifrirano drugim ključem: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Jezik",
@@ -1757,6 +1767,8 @@ export const mk = {
   "backup.importError": "Грешка при увоз",
   "backup.ariaLabel": "Backup",
   "backup.skippedSuffix": ", прескокнати {count}",
+  "backup.duplicatesSuffix": ", веќе постојат: {count}",
+  "backup.wrongKeySuffix": ", шифрирани со друг клуч: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Јазик",
@@ -2050,6 +2062,8 @@ export const sq = {
   "backup.importError": "Gabim në import",
   "backup.ariaLabel": "Backup",
   "backup.skippedSuffix": ", të kapërcyera {count}",
+  "backup.duplicatesSuffix": ", ekzistojnë tashmë: {count}",
+  "backup.wrongKeySuffix": ", të koduara me çelës tjetër: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Gjuha",
@@ -2343,6 +2357,8 @@ export const el = {
   "backup.importError": "Σφάλμα εισαγωγής",
   "backup.ariaLabel": "Backup",
   "backup.skippedSuffix": ", παραλήφθηκαν {count}",
+  "backup.duplicatesSuffix": ", υπάρχουν ήδη: {count}",
+  "backup.wrongKeySuffix": ", κρυπτογραφημένες με άλλο κλειδί: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Γλώσσα",
@@ -2636,6 +2652,8 @@ export const ca = {
   "backup.importError": "Error d'importació",
   "backup.ariaLabel": "Backup",
   "backup.skippedSuffix": ", omeses {count}",
+  "backup.duplicatesSuffix": ", ja existents: {count}",
+  "backup.wrongKeySuffix": ", xifrades amb una altra clau: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Llengua",
@@ -2929,6 +2947,8 @@ export const be = {
   "backup.importError": "Памылка імпарту",
   "backup.ariaLabel": "Backup",
   "backup.skippedSuffix": ", прапушчана {count}",
+  "backup.duplicatesSuffix": ", ужо існуюць: {count}",
+  "backup.wrongKeySuffix": ", зашыфравана іншым ключом: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Мова",
@@ -3222,6 +3242,8 @@ export const lt = {
   "backup.importError": "Importavimo klaida",
   "backup.ariaLabel": "Backup",
   "backup.skippedSuffix": ", praleista {count}",
+  "backup.duplicatesSuffix": ", jau yra: {count}",
+  "backup.wrongKeySuffix": ", užšifruota kitu raktu: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Kalba",
@@ -3515,6 +3537,8 @@ export const lv = {
   "backup.importError": "Importa kļūda",
   "backup.ariaLabel": "Backup",
   "backup.skippedSuffix": ", izlaistas {count}",
+  "backup.duplicatesSuffix": ", jau pastāv: {count}",
+  "backup.wrongKeySuffix": ", šifrētas ar citu atslēgu: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Valoda",
@@ -3808,6 +3832,8 @@ export const et = {
   "backup.importError": "Importimise viga",
   "backup.ariaLabel": "Backup",
   "backup.skippedSuffix": ", vahele jäetud {count}",
+  "backup.duplicatesSuffix": ", juba olemas: {count}",
+  "backup.wrongKeySuffix": ", krüptitud teise võtmega: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Keel",
@@ -4101,6 +4127,8 @@ export const mt = {
   "backup.importError": "Problema fl-importazzjoni",
   "backup.ariaLabel": "Backup",
   "backup.skippedSuffix": ", mħassra {count}",
+  "backup.duplicatesSuffix": ", diġà jeżistu: {count}",
+  "backup.wrongKeySuffix": ", ikkodifikati b'ċavetta oħra: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Lingwa",
@@ -4394,6 +4422,8 @@ export const sl = {
   "backup.importError": "Napaka pri uvozu",
   "backup.ariaLabel": "Backup",
   "backup.skippedSuffix": ", preskočenih {count}",
+  "backup.duplicatesSuffix": ", že obstaja: {count}",
+  "backup.wrongKeySuffix": ", šifrirano z drugim ključem: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Jezik",

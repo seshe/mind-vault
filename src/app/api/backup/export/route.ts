@@ -1,4 +1,4 @@
-// GET /api/backup/export → download all notes as JSON.
+// GET /api/backup/export → download all notes and collections as JSON.
 //
 // The export preserves the DB rows verbatim, including `content` (which is
 // AES-256-GCM ciphertext for sensitive notes) and `contentIv`. This means:
@@ -6,21 +6,29 @@
 //   • To restore on another machine, that machine must use the SAME
 //     MINDVAULT_KEY (otherwise sensitive notes won't decrypt).
 //
-// Format: { version: 1, exportedAt: ISO, notes: Note[] }
+// Format: see src/lib/backup.ts.
 
 import { NextResponse } from "next/server";
+import { BACKUP_VERSION } from "@/lib/backup";
 import { sealInline } from "@/lib/crypto";
 import { db } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const rows = await db.note.findMany({ orderBy: { createdAt: "desc" } });
+  const [rows, collections] = await Promise.all([
+    db.note.findMany({
+      orderBy: { createdAt: "desc" },
+      include: { collections: { select: { collectionId: true } } },
+    }),
+    db.collection.findMany({ orderBy: { position: "asc" } }),
+  ]);
 
   const payload = {
-    version: 1,
+    version: BACKUP_VERSION,
     exportedAt: new Date().toISOString(),
     noteCount: rows.length,
+    collections: collections.map((c) => ({ id: c.id, name: c.name })),
     notes: rows.map((r) => ({
       id: r.id,
       title: r.title,
@@ -34,6 +42,7 @@ export async function GET() {
       keywords: r.keywords,
       isSensitive: r.isSensitive,
       reason: r.reason,
+      collectionIds: r.collections.map((c) => c.collectionId),
       createdAt: r.createdAt.toISOString(),
       updatedAt: r.updatedAt.toISOString(),
     })),

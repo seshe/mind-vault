@@ -283,6 +283,8 @@ export const de = {
   "backup.importError": "Importfehler",
   "backup.ariaLabel": "Backup",
   "backup.skippedSuffix": ", {count} übersprungen",
+  "backup.duplicatesSuffix": ", bereits vorhanden: {count}",
+  "backup.wrongKeySuffix": ", mit anderem Schlüssel verschlüsselt: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Sprache",
@@ -573,6 +575,8 @@ export const fr = {
   "backup.importError": "Erreur d'import",
   "backup.ariaLabel": "Sauvegarde",
   "backup.skippedSuffix": ", {count} ignorées",
+  "backup.duplicatesSuffix": ", déjà présentes : {count}",
+  "backup.wrongKeySuffix": ", chiffrées avec une autre clé : {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Langue",
@@ -863,6 +867,8 @@ export const es = {
   "backup.importError": "Error de importación",
   "backup.ariaLabel": "Copia de seguridad",
   "backup.skippedSuffix": ", {count} omitidas",
+  "backup.duplicatesSuffix": ", ya existentes: {count}",
+  "backup.wrongKeySuffix": ", cifradas con otra clave: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Idioma",
@@ -1153,6 +1159,8 @@ export const it = {
   "backup.importError": "Errore di importazione",
   "backup.ariaLabel": "Backup",
   "backup.skippedSuffix": ", {count} saltate",
+  "backup.duplicatesSuffix": ", già presenti: {count}",
+  "backup.wrongKeySuffix": ", cifrate con un'altra chiave: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Lingua",
@@ -1443,6 +1451,8 @@ export const pt = {
   "backup.importError": "Erro de importação",
   "backup.ariaLabel": "Cópia de segurança",
   "backup.skippedSuffix": ", {count} ignoradas",
+  "backup.duplicatesSuffix": ", já existentes: {count}",
+  "backup.wrongKeySuffix": ", cifradas com outra chave: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Idioma",
