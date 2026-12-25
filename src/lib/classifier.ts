@@ -242,6 +242,20 @@ export function detectSensitive(
 }
 
 /**
+ * Whether the description of a secret can be shown as the note title. Titles are
+ * stored in plaintext and are part of the AI search index, so this is stricter
+ * than `hasSecretValue`: "password Qwerty12" has no separator and is not
+ * detected as a value, but any longer word with a digit or a special character
+ * may be one. A password made only of letters cannot be told from a word.
+ */
+export function isSafeSecretTitle(description: string): boolean {
+  if (detectSensitive(description).hasSecretValue) return false;
+  return !description
+    .split(/\s+/)
+    .some((word) => word.length >= 4 && /[\d!#$%^&*=+~?\\|<>{}[\]]/.test(word));
+}
+
+/**
  * Best-effort LOCAL type inference for non-sensitive content, used when the
  * LLM is unavailable (or as a final fallback). Never throws.
  */
