@@ -343,10 +343,10 @@ export interface SemanticMatch {
   reason: string;
 }
 
-export interface SemanticSearchResult {
-  answer: string;
-  matches: SemanticMatch[];
-}
+export type SemanticSearchResult =
+  | { ok: true; answer: string; matches: SemanticMatch[] }
+  // "unavailable": no answer from the model; "bad-answer": not the asked JSON.
+  | { ok: false; error: "unavailable" | "bad-answer" };
 
 /**
  * Run a semantic search over the vault. The LLM receives the user's natural-
@@ -357,8 +357,8 @@ export interface SemanticSearchResult {
  * additionally validate any returned ids against `index` to drop hallucinated
  * matches.
  *
- * Never throws — returns an `answer` (possibly an error message) and a list
- * of validated matches on success, or `{ answer, matches: [] }` on failure.
+ * Never throws. A failed call is reported as `ok: false`, so that it is not
+ * mistaken for "nothing found".
  *
  * @param query Natural-language search query.
  * @param index Pre-masked search index built by `notes.ts`.
@@ -386,43 +386,31 @@ export async function semanticSearch(
     '{ "answer": string (short answer: what was found / not found), ' +
     '"matches": [{ "id": string, "reason": string }] }';
 
-  try {
-    const resp = await chatOnce(SEARCH_SYSTEM, user);
-    const parsed = parseJsonLoose<{
-      answer?: unknown;
-      matches?: unknown;
-    }>(resp ?? "");
+  const resp = await chatOnce(SEARCH_SYSTEM, user);
+  if (resp === null) return { ok: false, error: "unavailable" };
 
-    const validIds = new Set(index.map((i) => i.id));
-
-    if (parsed) {
-      const answer =
-        typeof parsed.answer === "string" && parsed.answer.trim()
-          ? parsed.answer.trim().slice(0, 800)
-          : "Не знайдено відповідних нотаток.";
-      const rawMatches = Array.isArray(parsed.matches) ? parsed.matches : [];
-      const matches: SemanticMatch[] = [];
-      for (const m of rawMatches) {
-        if (!m || typeof m !== "object") continue;
-        const id = (m as { id?: unknown }).id;
-        const reason = (m as { reason?: unknown }).reason;
-        if (typeof id !== "string") continue;
-        if (!validIds.has(id)) continue; // drop hallucinated ids
-        matches.push({
-          id,
-          reason:
-            typeof reason === "string"
-              ? reason.trim().slice(0, 300)
-              : "Релевантна нотатка.",
-        });
-        if (matches.length >= 10) break;
-      }
-      return { answer, matches };
-    }
-
-    return { answer: "Не знайдено відповідних нотаток.", matches: [] };
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    return { answer: `Помилка пошуку: ${msg}`, matches: [] };
+  const parsed = parseJsonLoose<{ answer?: unknown; matches?: unknown }>(resp);
+  // Small models may leave `matches` out when they found nothing.
+  const rawMatches = Array.isArray(parsed?.matches) ? parsed.matches : null;
+  if (!parsed || (!rawMatches && typeof parsed.answer !== "string")) {
+    return { ok: false, error: "bad-answer" };
   }
+
+  const validIds = new Set(index.map((i) => i.id));
+  const matches: SemanticMatch[] = [];
+  for (const m of rawMatches ?? []) {
+    if (!m || typeof m !== "object") continue;
+    const { id, reason } = m as { id?: unknown; reason?: unknown };
+    // Drop hallucinated and repeated ids.
+    if (typeof id !== "string" || !validIds.delete(id)) continue;
+    matches.push({
+      id,
+      reason: typeof reason === "string" ? reason.trim().slice(0, 300) : "",
+    });
+    if (matches.length >= 10) break;
+  }
+
+  const answer =
+    typeof parsed.answer === "string" ? parsed.answer.trim().slice(0, 800) : "";
+  return { ok: true, answer, matches };
 }

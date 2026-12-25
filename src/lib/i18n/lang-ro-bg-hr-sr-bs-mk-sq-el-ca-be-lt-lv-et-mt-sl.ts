@@ -204,6 +204,7 @@ export const ro = {
   "list.aiThinking": "AI se gândește…",
   "list.fetchError": "Încărcarea listei de notițe a eșuat",
   "list.aiFetchError": "Eroare căutare AI",
+  "list.aiBadAnswer": "modelul a returnat un răspuns ilizibil, încercați din nou",
   "list.aiError": "Căutarea AI a eșuat: {error}",
   "list.aiAnswer": "Răspuns AI",
 
@@ -499,6 +500,7 @@ export const bg = {
   "list.aiThinking": "AI мисли…",
   "list.fetchError": "Неуспешно зареждане на списъка с бележки",
   "list.aiFetchError": "Грешка в AI търсенето",
+  "list.aiBadAnswer": "моделът върна нечетим отговор, опитайте отново",
   "list.aiError": "AI търсенето не успя: {error}",
   "list.aiAnswer": "Отговор на AI",
 
@@ -794,6 +796,7 @@ export const hr = {
   "list.aiThinking": "AI razmišlja…",
   "list.fetchError": "Učitavanje popisa bilješki nije uspjelo",
   "list.aiFetchError": "Greška AI pretrage",
+  "list.aiBadAnswer": "model je vratio nečitljiv odgovor, pokušajte ponovno",
   "list.aiError": "AI pretraga nije uspjela: {error}",
   "list.aiAnswer": "AI odgovor",
 
@@ -1089,6 +1092,7 @@ export const sr = {
   "list.aiThinking": "AI razmišlja…",
   "list.fetchError": "Učitavanje liste beleški nije uspelo",
   "list.aiFetchError": "Greška AI pretrage",
+  "list.aiBadAnswer": "модел је вратио нечитљив одговор, покушајте поново",
   "list.aiError": "AI pretraga nije uspela: {error}",
   "list.aiAnswer": "AI odgovor",
 
@@ -1384,6 +1388,7 @@ export const bs = {
   "list.aiThinking": "AI razmišlja…",
   "list.fetchError": "Učitavanje liste bilješki nije uspjelo",
   "list.aiFetchError": "Greška AI pretrage",
+  "list.aiBadAnswer": "model je vratio nečitljiv odgovor, pokušajte ponovo",
   "list.aiError": "AI pretraga nije uspjela: {error}",
   "list.aiAnswer": "AI odgovor",
 
@@ -1679,6 +1684,7 @@ export const mk = {
   "list.aiThinking": "AI размислува…",
   "list.fetchError": "Вчитувањето на листата со белешки не успеа",
   "list.aiFetchError": "Грешка во AI пребарувањето",
+  "list.aiBadAnswer": "моделот врати нечитлив одговор, обидете се повторно",
   "list.aiError": "AI пребарувањето не успеа: {error}",
   "list.aiAnswer": "AI одговор",
 
@@ -1974,6 +1980,7 @@ export const sq = {
   "list.aiThinking": "AI po mendon…",
   "list.fetchError": "Ngarkimi i listës së shënimeve dështoi",
   "list.aiFetchError": "Gabim në kërkimin AI",
+  "list.aiBadAnswer": "modeli ktheu një përgjigje të palexueshme, provoni përsëri",
   "list.aiError": "Kërkimi AI dështoi: {error}",
   "list.aiAnswer": "Përgjigja e AI-së",
 
@@ -2269,6 +2276,7 @@ export const el = {
   "list.aiThinking": "Το AI σκέφτεται…",
   "list.fetchError": "Η φόρτωση της λίστας σημειώσεων απέτυχε",
   "list.aiFetchError": "Σφάλμα αναζήτησης AI",
+  "list.aiBadAnswer": "το μοντέλο επέστρεψε μη αναγνώσιμη απάντηση, δοκιμάστε ξανά",
   "list.aiError": "Η αναζήτηση AI απέτυχε: {error}",
   "list.aiAnswer": "Απάντηση AI",
 
@@ -2564,6 +2572,7 @@ export const ca = {
   "list.aiThinking": "L'AI està pensant…",
   "list.fetchError": "No s'ha pogut carregar la llista de notes",
   "list.aiFetchError": "Error de cerca AI",
+  "list.aiBadAnswer": "el model ha retornat una resposta il·legible, torneu-ho a provar",
   "list.aiError": "La cerca AI ha fallat: {error}",
   "list.aiAnswer": "Resposta de l'AI",
 
@@ -2859,6 +2868,7 @@ export const be = {
   "list.aiThinking": "AI думае…",
   "list.fetchError": "Не атрымалася загрузіць спіс нататак",
   "list.aiFetchError": "Памылка AI пошуку",
+  "list.aiBadAnswer": "мадэль вярнула незразумелы адказ, паспрабуйце яшчэ раз",
   "list.aiError": "AI пошук не атрымаўся: {error}",
   "list.aiAnswer": "Адказ AI",
 
@@ -3154,6 +3164,7 @@ export const lt = {
   "list.aiThinking": "AI galvoja…",
   "list.fetchError": "Nepavyko įkelti užrašų sąrašo",
   "list.aiFetchError": "AI paieškos klaida",
+  "list.aiBadAnswer": "modelis pateikė neįskaitomą atsakymą, bandykite dar kartą",
   "list.aiError": "AI paieška nepavyko: {error}",
   "list.aiAnswer": "AI atsakymas",
 
@@ -3449,6 +3460,7 @@ export const lv = {
   "list.aiThinking": "AI domā…",
   "list.fetchError": "Neizdevās ielādēt piezīmju sarakstu",
   "list.aiFetchError": "AI meklēšanas kļūda",
+  "list.aiBadAnswer": "modelis atgrieza nesalasāmu atbildi, mēģiniet vēlreiz",
   "list.aiError": "AI meklēšana neizdevās: {error}",
   "list.aiAnswer": "AI atbilde",
 
@@ -3744,6 +3756,7 @@ export const et = {
   "list.aiThinking": "AI mõtleb…",
   "list.fetchError": "Märkmete nimekirja laadimine ebaõnnestus",
   "list.aiFetchError": "AI otsingu viga",
+  "list.aiBadAnswer": "mudel tagastas loetamatu vastuse, proovige uuesti",
   "list.aiError": "AI otsing ebaõnnestus: {error}",
   "list.aiAnswer": "AI vastus",
 
@@ -4039,6 +4052,7 @@ export const mt = {
   "list.aiThinking": "L-AI qed jaħseb…",
   "list.fetchError": "It-tagħbija tal-lista tan-noti falliet",
   "list.aiFetchError": "Problema fit-tfittxija AI",
+  "list.aiBadAnswer": "il-mudell ta risposta li ma tinqarax, erġa' pprova",
   "list.aiError": "It-tfittxija AI falliet: {error}",
   "list.aiAnswer": "Risposta tal-AI",
 
@@ -4334,6 +4348,7 @@ export const sl = {
   "list.aiThinking": "AI razmišlja…",
   "list.fetchError": "Nalaganje seznama zapisov ni uspelo",
   "list.aiFetchError": "Napaka AI iskanja",
+  "list.aiBadAnswer": "model je vrnil neberljiv odgovor, poskusite znova",
   "list.aiError": "AI iskanje ni uspelo: {error}",
   "list.aiAnswer": "AI odgovor",
 

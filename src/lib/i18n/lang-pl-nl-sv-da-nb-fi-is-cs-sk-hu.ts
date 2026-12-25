@@ -198,6 +198,7 @@ export const pl = {
   "list.aiThinking": "AI myśli…",
   "list.fetchError": "Nie udało się załadować listy notatek",
   "list.aiFetchError": "Błąd wyszukiwania AI",
+  "list.aiBadAnswer": "model zwrócił nieczytelną odpowiedź, spróbuj ponownie",
   "list.aiError": "Wyszukiwanie AI nie powiodło się: {error}",
   "list.aiAnswer": "Odpowiedź AI",
 
@@ -493,6 +494,7 @@ export const nl = {
   "list.aiThinking": "AI denkt na…",
   "list.fetchError": "Notitielijst laden mislukt",
   "list.aiFetchError": "AI-zoekfout",
+  "list.aiBadAnswer": "het model gaf een onleesbaar antwoord, probeer het opnieuw",
   "list.aiError": "AI-zoekopdracht mislukt: {error}",
   "list.aiAnswer": "AI-antwoord",
 
@@ -788,6 +790,7 @@ export const sv = {
   "list.aiThinking": "AI tänker…",
   "list.fetchError": "Kunde inte ladda anteckningslista",
   "list.aiFetchError": "AI-sökningsfel",
+  "list.aiBadAnswer": "modellen gav ett oläsligt svar, försök igen",
   "list.aiError": "AI-sökning misslyckades: {error}",
   "list.aiAnswer": "AI-svar",
 
@@ -1083,6 +1086,7 @@ export const da = {
   "list.aiThinking": "AI tænker…",
   "list.fetchError": "Kunne ikke indlæse noteliste",
   "list.aiFetchError": "AI-søgningsfejl",
+  "list.aiBadAnswer": "modellen gav et ulæseligt svar, prøv igen",
   "list.aiError": "AI-søgning mislykkedes: {error}",
   "list.aiAnswer": "AI-svar",
 
@@ -1378,6 +1382,7 @@ export const nb = {
   "list.aiThinking": "AI tenker…",
   "list.fetchError": "Kunne ikke laste notatliste",
   "list.aiFetchError": "Feil ved AI-søk",
+  "list.aiBadAnswer": "modellen ga et uleselig svar, prøv igjen",
   "list.aiError": "AI-søk mislyktes: {error}",
   "list.aiAnswer": "AI-svar",
 
@@ -1673,6 +1678,7 @@ export const fi = {
   "list.aiThinking": "AI miettii…",
   "list.fetchError": "Muistiinpanoluettelon lataus epäonnistui",
   "list.aiFetchError": "AI-hakuvirhe",
+  "list.aiBadAnswer": "malli palautti lukukelvottoman vastauksen, yritä uudelleen",
   "list.aiError": "AI-haku epäonnistui: {error}",
   "list.aiAnswer": "AI-vastaus",
 
@@ -1968,6 +1974,7 @@ export const is = {
   "list.aiThinking": "AI er að hugsa…",
   "list.fetchError": "Tókst ekki að hlaða lista yfir minnispunkta",
   "list.aiFetchError": "Villa í AI-leit",
+  "list.aiBadAnswer": "líkanið skilaði ólæsilegu svari, reyndu aftur",
   "list.aiError": "AI-leit mistókst: {error}",
   "list.aiAnswer": "AI-svar",
 
@@ -2263,6 +2270,7 @@ export const cs = {
   "list.aiThinking": "AI přemýšlí…",
   "list.fetchError": "Načtení seznamu poznámek selhalo",
   "list.aiFetchError": "Chyba AI vyhledávání",
+  "list.aiBadAnswer": "model vrátil nečitelnou odpověď, zkuste to znovu",
   "list.aiError": "AI vyhledávání selhalo: {error}",
   "list.aiAnswer": "Odpověď AI",
 
@@ -2558,6 +2566,7 @@ export const sk = {
   "list.aiThinking": "AI rozmýšľa…",
   "list.fetchError": "Načítanie zoznamu poznámok zlyhalo",
   "list.aiFetchError": "Chyba AI vyhľadávania",
+  "list.aiBadAnswer": "model vrátil nečitateľnú odpoveď, skúste to znova",
   "list.aiError": "AI vyhľadávanie zlyhalo: {error}",
   "list.aiAnswer": "Odpoveď AI",
 
@@ -2853,6 +2862,7 @@ export const hu = {
   "list.aiThinking": "Az AI gondolkodik…",
   "list.fetchError": "Jegyzetlista betöltése sikertelen",
   "list.aiFetchError": "AI keresési hiba",
+  "list.aiBadAnswer": "a modell olvashatatlan választ adott, próbálja újra",
   "list.aiError": "AI keresés sikertelen: {error}",
   "list.aiAnswer": "AI válasz",
 

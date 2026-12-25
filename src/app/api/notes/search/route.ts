@@ -7,7 +7,8 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { semanticSearch, type SemanticMatch } from "@/lib/ai";
-import { toListNote, toSearchIndexItem } from "@/lib/notes";
+import { buildNoteWhere, hasTag } from "@/lib/note-query";
+import { parseTags, toListNote, toSearchIndexItem } from "@/lib/notes";
 
 export const dynamic = "force-dynamic";
 
@@ -27,26 +28,39 @@ export async function POST(req: Request) {
   const langVal = (body as { lang?: unknown })?.lang;
   const lang = typeof langVal === "string" ? langVal : "en";
 
-  // Fetch all notes ordered newest first, with collection associations.
-  const rows = await db.note.findMany({
+  // The same filters as in the note list: type, tag and collection.
+  const filters = body as { type?: unknown; tag?: unknown; collectionId?: unknown };
+  const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+  const tag = text(filters.tag);
+
+  const found = await db.note.findMany({
+    where: buildNoteWhere({
+      type: text(filters.type),
+      collectionId: text(filters.collectionId),
+    }),
     orderBy: { createdAt: "desc" },
     include: { collections: { select: { collectionId: true } } },
   });
 
+  const rows = tag ? found.filter((r) => hasTag(parseTags(r.tags), tag)) : found;
+
   // P3: short-circuit when there's nothing to search — don't burn an LLM call
   // on an empty index.
   if (rows.length === 0) {
-    return NextResponse.json({
-      answer: "У сховищі ще немає нотаток. Спочатку збережіть хоча б одну.",
-      matches: [],
-    });
+    return NextResponse.json({ answer: "", matches: [] });
   }
 
   // Build LLM-safe index (sensitive summary/description stripped to null).
   const index = rows.map(toSearchIndexItem);
 
   // Ask the LLM which ids match.
-  const { answer, matches } = await semanticSearch(query, index, lang);
+  const result = await semanticSearch(query, index, lang);
+  if (!result.ok) {
+    // Translation keys, shown by the UI in the user's language.
+    const error = result.error === "unavailable" ? "llm.testFail" : "list.aiBadAnswer";
+    return NextResponse.json({ error }, { status: 502 });
+  }
+  const { answer, matches } = result;
 
   // Cap matches to 10.
   const topMatches: SemanticMatch[] = matches.slice(0, 10);
