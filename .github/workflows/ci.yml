@@ -22,7 +22,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 24.19.0
+          node-version: 24.24.0
 
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2.2.0
