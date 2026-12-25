@@ -103,7 +103,6 @@ export const en = {
   "card.revealHint": "click to reveal",
   "card.tagFilterAria": "Filter by tag {tag}",
   "card.fetchError": "Failed to load note",
-  "card.copiedSecretDesc": "Secret is in the clipboard. Clear it after use.",
   "card.aiReason": "Why it matches:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -118,6 +117,8 @@ export const en = {
   "dialog.copied": "Copied",
   "dialog.copiedDesc": "Content is in the clipboard.",
   "dialog.copiedSecret": "Secret is in the clipboard — will be cleared in 30 s.",
+  "dialog.copiedSecretReturn": "If this window is not active by then, it is cleared when you return.",
+  "dialog.clipboardCleared": "Clipboard cleared",
   "dialog.clipboardError": "Failed to copy",
   "dialog.masked": "Click \"Show\"",
   "dialog.whySecret": "Why marked as secret:",
@@ -396,7 +397,6 @@ export const uk = {
   "card.revealHint": "натисніть щоб розкрити",
   "card.tagFilterAria": "Фільтрувати за тегом {tag}",
   "card.fetchError": "Не вдалося завантажити нотатку",
-  "card.copiedSecretDesc": "Секрет у буфері обміну. Очистіть його після використання.",
   "card.aiReason": "Чому збігається:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -411,6 +411,8 @@ export const uk = {
   "dialog.copied": "Скопійовано",
   "dialog.copiedDesc": "Вміст у буфері обміну.",
   "dialog.copiedSecret": "Секрет у буфері — буде очищено через 30 с.",
+  "dialog.copiedSecretReturn": "Якщо це вікно буде неактивне, буфер очиститься, коли ви повернетесь.",
+  "dialog.clipboardCleared": "Буфер обміну очищено",
   "dialog.clipboardError": "Не вдалося скопіювати",
   "dialog.masked": "Натисніть «Показати»",
   "dialog.whySecret": "Чому позначено як секрет:",

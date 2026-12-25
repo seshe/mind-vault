@@ -110,7 +110,6 @@ export const ro = {
   "card.revealHint": "click pentru a dezvălui",
   "card.tagFilterAria": "Filtrează după eticheta {tag}",
   "card.fetchError": "Încărcarea notiței a eșuat",
-  "card.copiedSecretDesc": "Secretul este în clipboard. Șterge-l după utilizare.",
   "card.aiReason": "De ce se potrivește:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -125,6 +124,8 @@ export const ro = {
   "dialog.copied": "Copiat",
   "dialog.copiedDesc": "Conținutul este în clipboard.",
   "dialog.copiedSecret": "Secretul este în clipboard — va fi șters în 30 s.",
+  "dialog.copiedSecretReturn": "Dacă această fereastră nu este activă, va fi șters când reveniți.",
+  "dialog.clipboardCleared": "Clipboard golit",
   "dialog.clipboardError": "Copierea a eșuat",
   "dialog.masked": "Click „Afișează”",
   "dialog.whySecret": "De ce este marcat ca secret:",
@@ -406,7 +407,6 @@ export const bg = {
   "card.revealHint": "кликнете за разкриване",
   "card.tagFilterAria": "Филтрирай по таг {tag}",
   "card.fetchError": "Неуспешно зареждане на бележката",
-  "card.copiedSecretDesc": "Секретът е в клипборда. Изчистете го след използване.",
   "card.aiReason": "Защо съвпада:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -421,6 +421,8 @@ export const bg = {
   "dialog.copied": "Копирано",
   "dialog.copiedDesc": "Съдържанието е в клипборда.",
   "dialog.copiedSecret": "Секретът е в клипборда — ще бъде изчистен след 30 с.",
+  "dialog.copiedSecretReturn": "Ако този прозорец не е активен, ще бъде изчистен, когато се върнете.",
+  "dialog.clipboardCleared": "Клипбордът е изчистен",
   "dialog.clipboardError": "Неуспешно копиране",
   "dialog.masked": "Кликнете „Покажи“",
   "dialog.whySecret": "Защо е маркирано като секрет:",
@@ -702,7 +704,6 @@ export const hr = {
   "card.revealHint": "kliknite za otkrivanje",
   "card.tagFilterAria": "Filtriraj po oznaci {tag}",
   "card.fetchError": "Učitavanje bilješke nije uspjelo",
-  "card.copiedSecretDesc": "Tajna je u međuspremniku. Obrišite je nakon upotrebe.",
   "card.aiReason": "Zašto odgovara:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -717,6 +718,8 @@ export const hr = {
   "dialog.copied": "Kopirano",
   "dialog.copiedDesc": "Sadržaj je u međuspremniku.",
   "dialog.copiedSecret": "Tajna je u međuspremniku — bit će obrisana za 30 s.",
+  "dialog.copiedSecretReturn": "Ako ovaj prozor tada nije aktivan, obrisat će se kad se vratite.",
+  "dialog.clipboardCleared": "Međuspremnik je očišćen",
   "dialog.clipboardError": "Kopiranje nije uspjelo",
   "dialog.masked": "Kliknite „Prikaži”",
   "dialog.whySecret": "Zašto je označeno kao tajna:",
@@ -998,7 +1001,6 @@ export const sr = {
   "card.revealHint": "kliknite za otkrivanje",
   "card.tagFilterAria": "Filtriraj po oznaci {tag}",
   "card.fetchError": "Učitavanje beleške nije uspelo",
-  "card.copiedSecretDesc": "Tajna je u privremenoj memoriji. Obrišite je nakon upotrebe.",
   "card.aiReason": "Zašto odgovara:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -1013,6 +1015,8 @@ export const sr = {
   "dialog.copied": "Kopirano",
   "dialog.copiedDesc": "Sadržaj je u privremenoj memoriji.",
   "dialog.copiedSecret": "Tajna je u privremenoj memoriji — biće obrisana za 30 s.",
+  "dialog.copiedSecretReturn": "Ako ovaj prozor tada nije aktivan, biće obrisana kada se vratite.",
+  "dialog.clipboardCleared": "Privremena memorija je očišćena",
   "dialog.clipboardError": "Kopiranje nije uspelo",
   "dialog.masked": "Kliknite „Prikaži”",
   "dialog.whySecret": "Zašto je označeno kao tajna:",
@@ -1294,7 +1298,6 @@ export const bs = {
   "card.revealHint": "kliknite za otkrivanje",
   "card.tagFilterAria": "Filtriraj po oznaci {tag}",
   "card.fetchError": "Učitavanje bilješke nije uspjelo",
-  "card.copiedSecretDesc": "Tajna je u međuspremniku. Obrišite je nakon upotrebe.",
   "card.aiReason": "Zašto odgovara:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -1309,6 +1312,8 @@ export const bs = {
   "dialog.copied": "Kopirano",
   "dialog.copiedDesc": "Sadržaj je u međuspremniku.",
   "dialog.copiedSecret": "Tajna je u međuspremniku — biće obrisana za 30 s.",
+  "dialog.copiedSecretReturn": "Ako ovaj prozor tada nije aktivan, biće obrisana kada se vratite.",
+  "dialog.clipboardCleared": "Međuspremnik je očišćen",
   "dialog.clipboardError": "Kopiranje nije uspjelo",
   "dialog.masked": "Kliknite „Prikaži”",
   "dialog.whySecret": "Zašto je označeno kao tajna:",
@@ -1590,7 +1595,6 @@ export const mk = {
   "card.revealHint": "кликнете за откривање",
   "card.tagFilterAria": "Филтрирај по ознака {tag}",
   "card.fetchError": "Вчитувањето на белешката не успеа",
-  "card.copiedSecretDesc": "Тајната е во копи-амортизация. Исчистете ја по употреба.",
   "card.aiReason": "Зошто се совпаѓа:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -1605,6 +1609,8 @@ export const mk = {
   "dialog.copied": "Копирано",
   "dialog.copiedDesc": "Содржината е во копи-амортизација.",
   "dialog.copiedSecret": "Тајната е во копи-амортизација — ќе биде избришана за 30 с.",
+  "dialog.copiedSecretReturn": "Ако овој прозорец не е активен, ќе се избрише кога ќе се вратите.",
+  "dialog.clipboardCleared": "Копираната содржина е избришана",
   "dialog.clipboardError": "Копирањето не успеа",
   "dialog.masked": "Кликнете „Прикажи”",
   "dialog.whySecret": "Зошто е означено како тајна:",
@@ -1886,7 +1892,6 @@ export const sq = {
   "card.revealHint": "klikoni për të zbuluar",
   "card.tagFilterAria": "Filtro sipas etiketës {tag}",
   "card.fetchError": "Ngarkimi i shënimit dështoi",
-  "card.copiedSecretDesc": "Sekreti është në clipboard. Fshijeni pas përdorimit.",
   "card.aiReason": "Pse përshtatet:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -1901,6 +1906,8 @@ export const sq = {
   "dialog.copied": "U kopjua",
   "dialog.copiedDesc": "Përmbajtja është në clipboard.",
   "dialog.copiedSecret": "Sekreti është në clipboard — do të fshihet pas 30 s.",
+  "dialog.copiedSecretReturn": "Nëse kjo dritare nuk është aktive, do të fshihet kur të ktheheni.",
+  "dialog.clipboardCleared": "Clipboard-i u pastrua",
   "dialog.clipboardError": "Kopjimi dështoi",
   "dialog.masked": "Klikoni „Shfaq”",
   "dialog.whySecret": "Pse është shënuar si sekret:",
@@ -2182,7 +2189,6 @@ export const el = {
   "card.revealHint": "κλικ για αποκάλυψη",
   "card.tagFilterAria": "Φιλτράρισμα ανά ετικέτα {tag}",
   "card.fetchError": "Η φόρτωση της σημείωσης απέτυχε",
-  "card.copiedSecretDesc": "Το μυστικό είναι στο πρόχειρο. Καθαρίστε το μετά τη χρήση.",
   "card.aiReason": "Γιατί ταιριάζει:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -2197,6 +2203,8 @@ export const el = {
   "dialog.copied": "Αντιγράφηκε",
   "dialog.copiedDesc": "Το περιεχόμενο είναι στο πρόχειρο.",
   "dialog.copiedSecret": "Το μυστικό είναι στο πρόχειρο — θα καθαριστεί σε 30 δ.",
+  "dialog.copiedSecretReturn": "Αν αυτό το παράθυρο δεν είναι ενεργό, θα καθαριστεί όταν επιστρέψετε.",
+  "dialog.clipboardCleared": "Το πρόχειρο καθαρίστηκε",
   "dialog.clipboardError": "Η αντιγραφή απέτυχε",
   "dialog.masked": "Κάντε κλικ „Εμφάνιση”",
   "dialog.whySecret": "Γιατί επισημάνθηκε ως μυστικό:",
@@ -2478,7 +2486,6 @@ export const ca = {
   "card.revealHint": "feu clic per revelar",
   "card.tagFilterAria": "Filtra per etiqueta {tag}",
   "card.fetchError": "No s'ha pogut carregar la nota",
-  "card.copiedSecretDesc": "El secret és al porta-retalls. Esborreu-lo després d'usar-lo.",
   "card.aiReason": "Per què coincideix:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -2493,6 +2500,8 @@ export const ca = {
   "dialog.copied": "Copiat",
   "dialog.copiedDesc": "El contingut és al porta-retalls.",
   "dialog.copiedSecret": "El secret és al porta-retalls — s'esborrarà en 30 s.",
+  "dialog.copiedSecretReturn": "Si aquesta finestra no és activa, s'esborrarà quan torneu.",
+  "dialog.clipboardCleared": "Porta-retalls esborrat",
   "dialog.clipboardError": "No s'ha pogut copiar",
   "dialog.masked": "Feu clic a „Mostra”",
   "dialog.whySecret": "Per què està marcat com a secret:",
@@ -2774,7 +2783,6 @@ export const be = {
   "card.revealHint": "націсніце, каб раскрыць",
   "card.tagFilterAria": "Фільтраваць па тэгу {tag}",
   "card.fetchError": "Не атрымалася загрузіць нататку",
-  "card.copiedSecretDesc": "Сакрэт у буферы абмену. Ачысціце яго пасля выкарыстання.",
   "card.aiReason": "Чаму супадае:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -2789,6 +2797,8 @@ export const be = {
   "dialog.copied": "Скапіявана",
   "dialog.copiedDesc": "Змест у буферы абмену.",
   "dialog.copiedSecret": "Сакрэт у буферы — будзе ачышчаны праз 30 с.",
+  "dialog.copiedSecretReturn": "Калі гэта акно будзе неактыўным, буфер ачысціцца, калі вы вернецеся.",
+  "dialog.clipboardCleared": "Буфер абмену ачышчаны",
   "dialog.clipboardError": "Не атрымалася скапіяваць",
   "dialog.masked": "Націсніце «Паказаць»",
   "dialog.whySecret": "Чаму пазначана як сакрэт:",
@@ -3070,7 +3080,6 @@ export const lt = {
   "card.revealHint": "spustelėkite, kad atskleisti",
   "card.tagFilterAria": "Filtruoti pagal žymę {tag}",
   "card.fetchError": "Nepavyko įkelti užrašo",
-  "card.copiedSecretDesc": "Paslaptis iškarpinėje. Išvalykite ją po naudojimo.",
   "card.aiReason": "Kodėl atitinka:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -3085,6 +3094,8 @@ export const lt = {
   "dialog.copied": "Nukopijuota",
   "dialog.copiedDesc": "Turinys iškarpinėje.",
   "dialog.copiedSecret": "Paslaptis iškarpinėje — bus išvalyta po 30 s.",
+  "dialog.copiedSecretReturn": "Jei šis langas tuo metu nebus aktyvus, ji bus išvalyta jums grįžus.",
+  "dialog.clipboardCleared": "Iškarpinė išvalyta",
   "dialog.clipboardError": "Nepavyko nukopijuoti",
   "dialog.masked": "Spustelėkite „Rodyti”",
   "dialog.whySecret": "Kodėl pažymėta kaip paslaptis:",
@@ -3366,7 +3377,6 @@ export const lv = {
   "card.revealHint": "noklikšķiniet, lai atklātu",
   "card.tagFilterAria": "Filtrēt pēc birkas {tag}",
   "card.fetchError": "Neizdevās ielādēt piezīmi",
-  "card.copiedSecretDesc": "Noslēpums ir starpliktuvē. Notīriet to pēc lietošanas.",
   "card.aiReason": "Kāpēc atbilst:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -3381,6 +3391,8 @@ export const lv = {
   "dialog.copied": "Nokopēts",
   "dialog.copiedDesc": "Saturs ir starpliktuvē.",
   "dialog.copiedSecret": "Noslēpums ir starpliktuvē — tiks notīrīts pēc 30 s.",
+  "dialog.copiedSecretReturn": "Ja šis logs tobrīd nebūs aktīvs, tā tiks notīrīta, kad atgriezīsieties.",
+  "dialog.clipboardCleared": "Starpliktuve notīrīta",
   "dialog.clipboardError": "Neizdevās kopēt",
   "dialog.masked": "Noklikšķiniet „Rādīt”",
   "dialog.whySecret": "Kāpēc atzīmēts kā noslēpums:",
@@ -3662,7 +3674,6 @@ export const et = {
   "card.revealHint": "klõpsake paljastamiseks",
   "card.tagFilterAria": "Filtreeri sildi {tag} järgi",
   "card.fetchError": "Märkme laadimine ebaõnnestus",
-  "card.copiedSecretDesc": "Saladus on lõikelauas. Kustutage see pärast kasutamist.",
   "card.aiReason": "Miks vastab:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -3677,6 +3688,8 @@ export const et = {
   "dialog.copied": "Kopeeritud",
   "dialog.copiedDesc": "Sisu on lõikelauas.",
   "dialog.copiedSecret": "Saladus on lõikelauas — kustutatakse 30 s pärast.",
+  "dialog.copiedSecretReturn": "Kui see aken pole siis aktiivne, tühjendatakse lõikelaud teie naasmisel.",
+  "dialog.clipboardCleared": "Lõikelaud tühjendatud",
   "dialog.clipboardError": "Kopeerimine ebaõnnestus",
   "dialog.masked": "Klõpsake „Näita”",
   "dialog.whySecret": "Miks märgitud saladusena:",
@@ -3958,7 +3971,6 @@ export const mt = {
   "card.revealHint": "ikklikkja biex turi",
   "card.tagFilterAria": "Filtrat bit-tikketta {tag}",
   "card.fetchError": "It-tagħbija tan-nota falliet",
-  "card.copiedSecretDesc": "Is-sigriet huwa fil-clipboard. Ħassru wara l-użu.",
   "card.aiReason": "Għaliex jaqbel:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -3973,6 +3985,8 @@ export const mt = {
   "dialog.copied": "Ikkopjat",
   "dialog.copiedDesc": "Il-kontenut huwa fil-clipboard.",
   "dialog.copiedSecret": "Is-sigriet huwa fil-clipboard — jiġi mħassar f'30 s.",
+  "dialog.copiedSecretReturn": "Jekk din it-tieqa ma tkunx attiva, jitħassar meta terġa' lura.",
+  "dialog.clipboardCleared": "Il-clipboard tħassar",
   "dialog.clipboardError": "Ikkupjar falla",
   "dialog.masked": "Ikklikkja „Uri”",
   "dialog.whySecret": "Għaliex immarkat bħala sigriet:",
@@ -4254,7 +4268,6 @@ export const sl = {
   "card.revealHint": "kliknite za razkritje",
   "card.tagFilterAria": "Filtriraj po oznaki {tag}",
   "card.fetchError": "Nalaganje zapiska ni uspelo",
-  "card.copiedSecretDesc": "Skrivnost je v odložišču. Počistite jo po uporabi.",
   "card.aiReason": "Zakaj ustreza:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -4269,6 +4282,8 @@ export const sl = {
   "dialog.copied": "Kopirano",
   "dialog.copiedDesc": "Vsebina je v odložišču.",
   "dialog.copiedSecret": "Skrivnost je v odložišču — počistila se bo v 30 s.",
+  "dialog.copiedSecretReturn": "Če to okno takrat ne bo aktivno, se bo počistilo, ko se vrnete.",
+  "dialog.clipboardCleared": "Odložišče je počiščeno",
   "dialog.clipboardError": "Kopiranje ni uspelo",
   "dialog.masked": "Kliknite „Prikaži”",
   "dialog.whySecret": "Zakaj označeno kot skrivnost:",

@@ -33,6 +33,7 @@ export async function PATCH(req: Request, { params }: Params) {
   const updated = await db.collection.update({
     where: { id },
     data: { name: name.slice(0, 60) },
+    include: { _count: { select: { notes: true } } },
   });
   invalidateCollectionsCache();
 
@@ -41,7 +42,7 @@ export async function PATCH(req: Request, { params }: Params) {
       id: updated.id,
       name: updated.name,
       position: updated.position,
-      noteCount: 0,
+      noteCount: updated._count.notes,
       createdAt: updated.createdAt.toISOString(),
       updatedAt: updated.updatedAt.toISOString(),
     },

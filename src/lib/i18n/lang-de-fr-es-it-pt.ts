@@ -101,7 +101,6 @@ export const de = {
   "card.revealHint": "klicken zum Einblenden",
   "card.tagFilterAria": "Nach Tag {tag} filtern",
   "card.fetchError": "Notiz konnte nicht geladen werden",
-  "card.copiedSecretDesc": "Geheimnis in der Zwischenablage. Nach Gebrauch löschen.",
   "card.aiReason": "Warum es passt:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -116,6 +115,8 @@ export const de = {
   "dialog.copied": "Kopiert",
   "dialog.copiedDesc": "Inhalt ist in der Zwischenablage.",
   "dialog.copiedSecret": "Geheimnis in der Zwischenablage — wird in 30 Sek. gelöscht.",
+  "dialog.copiedSecretReturn": "Ist dieses Fenster dann nicht aktiv, wird sie bei Ihrer Rückkehr geleert.",
+  "dialog.clipboardCleared": "Zwischenablage geleert",
   "dialog.clipboardError": "Kopieren fehlgeschlagen",
   "dialog.masked": "„Anzeigen“ klicken",
   "dialog.whySecret": "Warum als geheim markiert:",
@@ -394,7 +395,6 @@ export const fr = {
   "card.revealHint": "cliquer pour révéler",
   "card.tagFilterAria": "Filtrer par étiquette {tag}",
   "card.fetchError": "Échec du chargement de la note",
-  "card.copiedSecretDesc": "Le secret est dans le presse-papiers. Effacez-le après usage.",
   "card.aiReason": "Pourquoi ça correspond :",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -409,6 +409,8 @@ export const fr = {
   "dialog.copied": "Copié",
   "dialog.copiedDesc": "Le contenu est dans le presse-papiers.",
   "dialog.copiedSecret": "Le secret est dans le presse-papiers — sera effacé dans 30 s.",
+  "dialog.copiedSecretReturn": "Si cette fenêtre n'est pas active, il sera effacé à votre retour.",
+  "dialog.clipboardCleared": "Presse-papiers effacé",
   "dialog.clipboardError": "Échec de la copie",
   "dialog.masked": "Cliquez sur « Afficher »",
   "dialog.whySecret": "Pourquoi marqué comme secret :",
@@ -687,7 +689,6 @@ export const es = {
   "card.revealHint": "haz clic para revelar",
   "card.tagFilterAria": "Filtrar por etiqueta {tag}",
   "card.fetchError": "No se pudo cargar la nota",
-  "card.copiedSecretDesc": "El secreto está en el portapapeles. Bórralo tras usarlo.",
   "card.aiReason": "Por qué coincide:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -702,6 +703,8 @@ export const es = {
   "dialog.copied": "Copiado",
   "dialog.copiedDesc": "El contenido está en el portapapeles.",
   "dialog.copiedSecret": "El secreto está en el portapapeles — se borrará en 30 s.",
+  "dialog.copiedSecretReturn": "Si esta ventana no está activa, se borrará cuando vuelvas.",
+  "dialog.clipboardCleared": "Portapapeles borrado",
   "dialog.clipboardError": "No se pudo copiar",
   "dialog.masked": "Haz clic en «Mostrar»",
   "dialog.whySecret": "Por qué se marcó como secreto:",
@@ -980,7 +983,6 @@ export const it = {
   "card.revealHint": "clicca per rivelare",
   "card.tagFilterAria": "Filtra per tag {tag}",
   "card.fetchError": "Impossibile caricare la nota",
-  "card.copiedSecretDesc": "Il segreto è negli appunti. Cancellalo dopo l'uso.",
   "card.aiReason": "Perché corrisponde:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -995,6 +997,8 @@ export const it = {
   "dialog.copied": "Copiato",
   "dialog.copiedDesc": "Il contenuto è negli appunti.",
   "dialog.copiedSecret": "Il segreto è negli appunti — sarà cancellato in 30 s.",
+  "dialog.copiedSecretReturn": "Se questa finestra non è attiva, saranno cancellati al tuo ritorno.",
+  "dialog.clipboardCleared": "Appunti cancellati",
   "dialog.clipboardError": "Copia non riuscita",
   "dialog.masked": "Clicca «Mostra»",
   "dialog.whySecret": "Perché contrassegnato come segreto:",
@@ -1273,7 +1277,6 @@ export const pt = {
   "card.revealHint": "clica para revelar",
   "card.tagFilterAria": "Filtrar por etiqueta {tag}",
   "card.fetchError": "Não foi possível carregar a nota",
-  "card.copiedSecretDesc": "O segredo está na área de transferência. Limpa-o após usar.",
   "card.aiReason": "Por que corresponde:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -1288,6 +1291,8 @@ export const pt = {
   "dialog.copied": "Copiado",
   "dialog.copiedDesc": "O conteúdo está na área de transferência.",
   "dialog.copiedSecret": "O segredo está na área de transferência — será limpo em 30 s.",
+  "dialog.copiedSecretReturn": "Se esta janela não estiver ativa, será limpa quando voltares.",
+  "dialog.clipboardCleared": "Área de transferência limpa",
   "dialog.clipboardError": "Não foi possível copiar",
   "dialog.masked": "Clica em «Mostrar»",
   "dialog.whySecret": "Por que marcado como segredo:",

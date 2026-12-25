@@ -179,6 +179,7 @@ function PageInner() {
     qc.invalidateQueries({ queryKey: ['notes'] })
     qc.invalidateQueries({ queryKey: ['notes-search'] })
     qc.invalidateQueries({ queryKey: ['tags'] })
+    qc.invalidateQueries({ queryKey: ['collections'] })
     exitSelectionMode()
     if (fail === 0) {
       toast.success(t('delete.deletedCount', { count: ok }))

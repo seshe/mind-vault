@@ -32,6 +32,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { TypeBadge } from '@/components/mind-vault/type-badge'
+import { copySecret, copyText } from '@/lib/clipboard'
 import { cn } from '@/lib/utils'
 import type { FullNote, ListItemNote } from '@/lib/types'
 
@@ -70,13 +71,6 @@ async function fetchFullNote(id: string): Promise<FullNote> {
   return (await res.json()).note as FullNote
 }
 
-function copyText(text: string): Promise<void> {
-  if (typeof navigator !== 'undefined' && navigator.clipboard) {
-    return navigator.clipboard.writeText(text)
-  }
-  return Promise.reject(new Error('clipboard unavailable'))
-}
-
 export function NoteCard({
   note,
   index = 0,
@@ -108,13 +102,17 @@ export function NoteCard({
   const copyMut = useMutation({
     mutationFn: async () => {
       const full = await fetchFullNote(note.id)
-      await copyText(full.content)
+      if (full.isSensitive) {
+        await copySecret(full.content, () => toast.info(t('dialog.clipboardCleared')))
+      } else {
+        await copyText(full.content)
+      }
     },
     onSuccess: () => {
       setCopied(true)
       toast.success(t('dialog.copied'), {
         description: note.isSensitive
-          ? t('card.copiedSecretDesc')
+          ? `${t('dialog.copiedSecret')} ${t('dialog.copiedSecretReturn')}`
           : t('dialog.copiedDesc'),
       })
       window.setTimeout(() => setCopied(false), 1500)

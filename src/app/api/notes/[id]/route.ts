@@ -5,7 +5,12 @@ import { db } from "@/lib/db";
 import { deriveLocalTitle } from "@/lib/ai";
 import { decrypt, encrypt, encryptInline } from "@/lib/crypto";
 import { resolveNoteUpdate } from "@/lib/note-update";
-import { invalidateTagsCache, readDescription, toDbNote } from "@/lib/notes";
+import {
+  invalidateCollectionsCache,
+  invalidateTagsCache,
+  readDescription,
+  toDbNote,
+} from "@/lib/notes";
 import { isNoteType, type SensitiveType } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -45,6 +50,11 @@ export async function PATCH(req: Request, { params }: Params) {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
   const b = body as Record<string, unknown>;
+
+  if (typeof b.content === "string" && !b.content.trim()) {
+    // Translation key, shown by the UI in the user's language.
+    return NextResponse.json({ error: "capture.emptyError" }, { status: 400 });
+  }
 
   const data: {
     title?: string;
@@ -145,7 +155,11 @@ export async function PATCH(req: Request, { params }: Params) {
     }
   }
 
-  const updated = await db.note.update({ where: { id }, data });
+  const updated = await db.note.update({
+    where: { id },
+    data,
+    include: { collections: { select: { collectionId: true } } },
+  });
   // If tags may have changed, invalidate the tag cache.
   if (data.tags !== undefined) invalidateTagsCache();
   return NextResponse.json({ note: toDbNote(updated) });
@@ -162,5 +176,6 @@ export async function DELETE(_req: Request, { params }: Params) {
   }
   await db.note.delete({ where: { id } });
   invalidateTagsCache();
+  invalidateCollectionsCache(); // note counts changed
   return NextResponse.json({ ok: true });
 }

@@ -62,6 +62,7 @@ import {
   PUBLIC_TYPE_OPTIONS,
   SENSITIVE_TYPE_OPTIONS,
 } from '@/components/mind-vault/type-badge'
+import { copySecret, copyText } from '@/lib/clipboard'
 import { detectSensitive } from '@/lib/classifier'
 import type { Collection, FullNote, NoteType } from '@/lib/types'
 import { cn } from '@/lib/utils'
@@ -128,13 +129,6 @@ async function deleteNote(id: string): Promise<void> {
     }
     throw new Error(msg)
   }
-}
-
-function copy(text: string) {
-  if (typeof navigator !== 'undefined' && navigator.clipboard) {
-    return navigator.clipboard.writeText(text)
-  }
-  return Promise.reject(new Error('clipboard unavailable'))
 }
 
 export function NoteDialog({ noteId, open, onOpenChange, initialTab = 'view' }: NoteDialogProps) {
@@ -247,6 +241,7 @@ export function NoteDialog({ noteId, open, onOpenChange, initialTab = 'view' }: 
       qc.invalidateQueries({ queryKey: ['notes'] })
       qc.invalidateQueries({ queryKey: ['notes-search'] })
       qc.invalidateQueries({ queryKey: ['tags'] })
+      qc.invalidateQueries({ queryKey: ['collections'] })
       qc.removeQueries({ queryKey: ['note', noteId] })
       setDeleteOpen(false)
       onOpenChange(false)
@@ -258,6 +253,10 @@ export function NoteDialog({ noteId, open, onOpenChange, initialTab = 'view' }: 
 
   function handleSaveEdit(e: React.FormEvent) {
     e.preventDefault()
+    if (!eContent.trim()) {
+      toast.error(t('capture.emptyError'))
+      return
+    }
     const tags = eTags
       .split(',')
       .map((t) => t.trim())
@@ -273,17 +272,15 @@ export function NoteDialog({ noteId, open, onOpenChange, initialTab = 'view' }: 
 
   function handleCopy() {
     if (!note) return
-    copy(note.content)
+    const copying = note.isSensitive
+      ? copySecret(note.content, () => toast.info(t('dialog.clipboardCleared')))
+      : copyText(note.content)
+    copying
       .then(() => {
         if (note.isSensitive) {
           toast.success(t('dialog.copied'), {
-            description: t('dialog.copiedSecret'),
+            description: `${t('dialog.copiedSecret')} ${t('dialog.copiedSecretReturn')}`,
           })
-          // Auto-clear the clipboard 30 s after copying a secret so it
-          // doesn't linger if the user pastes elsewhere and forgets.
-          window.setTimeout(() => {
-            navigator.clipboard?.writeText('').catch(() => {})
-          }, 30_000)
         } else {
           toast.success(t('dialog.copied'), { description: t('dialog.copiedDesc') })
         }
