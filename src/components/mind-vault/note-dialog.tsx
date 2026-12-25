@@ -169,10 +169,17 @@ export function NoteDialog({ noteId, open, onOpenChange, initialTab = 'view' }: 
     !!note.description &&
     detectSensitive(note.description).hasSecretValue
 
-  // Hydrate edit form when the note loads (or reset when it unloads/changes).
-  // Dependency on `note` (the data object) covers both the initial fetch and
-  // any refetch that returns a fresh object.
+  // Fill the edit form with the saved note when the dialog opens and when the
+  // note loads or changes. `open` matters because the dialog stays mounted and
+  // the cached note keeps its identity: without it, reopening the same note
+  // would bring back unsaved text from the previous time.
   React.useEffect(() => {
+    if (!open) {
+      // Hide a revealed secret at once; the rest is reset on the next opening,
+      // so that the content does not jump during the closing animation.
+      setRevealed(false)
+      return
+    }
     if (note) {
       setETitle(note.title || '')
       setEType(note.type)
@@ -185,7 +192,7 @@ export function NoteDialog({ noteId, open, onOpenChange, initialTab = 'view' }: 
     setRevealed(false)
     setTab(initialTab)
     setDeleteOpen(false)
-  }, [note, initialTab])
+  }, [open, note, initialTab])
 
   // Auto-hide a revealed secret after 30 s. You reveal a password, get
   // distracted, walk away — without this it stays on screen indefinitely.
