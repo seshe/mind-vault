@@ -104,7 +104,6 @@ export const pl = {
   "card.revealHint": "kliknij, aby odsłonić",
   "card.tagFilterAria": "Filtruj według tagu {tag}",
   "card.fetchError": "Nie udało się załadować notatki",
-  "card.copiedSecretDesc": "Sekret jest w schowku. Wyczyść go po użyciu.",
   "card.aiReason": "Dlaczego pasuje:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -119,6 +118,8 @@ export const pl = {
   "dialog.copied": "Skopiowano",
   "dialog.copiedDesc": "Treść jest w schowku.",
   "dialog.copiedSecret": "Sekret jest w schowku — zostanie wyczyszczony za 30 s.",
+  "dialog.copiedSecretReturn": "Jeśli to okno nie będzie aktywne, schowek zostanie wyczyszczony po powrocie.",
+  "dialog.clipboardCleared": "Schowek wyczyszczony",
   "dialog.clipboardError": "Nie udało się skopiować",
   "dialog.masked": "Kliknij \"Pokaż\"",
   "dialog.whySecret": "Dlaczego oznaczono jako sekret:",
@@ -400,7 +401,6 @@ export const nl = {
   "card.revealHint": "klik om te onthullen",
   "card.tagFilterAria": "Filteren op tag {tag}",
   "card.fetchError": "Notitie laden mislukt",
-  "card.copiedSecretDesc": "Geheim zit in klembord. Wis het na gebruik.",
   "card.aiReason": "Waarom het overeenkomt:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -415,6 +415,8 @@ export const nl = {
   "dialog.copied": "Gekopieerd",
   "dialog.copiedDesc": "Inhoud zit in klembord.",
   "dialog.copiedSecret": "Geheim zit in klembord — wordt na 30 s gewist.",
+  "dialog.copiedSecretReturn": "Is dit venster dan niet actief, dan wordt het gewist zodra je terugkomt.",
+  "dialog.clipboardCleared": "Klembord gewist",
   "dialog.clipboardError": "Kopiëren mislukt",
   "dialog.masked": "Klik op \"Tonen\"",
   "dialog.whySecret": "Waarom gemarkeerd als geheim:",
@@ -696,7 +698,6 @@ export const sv = {
   "card.revealHint": "klicka för att visa",
   "card.tagFilterAria": "Filtrera efter tagg {tag}",
   "card.fetchError": "Kunde inte ladda anteckning",
-  "card.copiedSecretDesc": "Hemligheten finns i urklipp. Rensa den efter användning.",
   "card.aiReason": "Varför den matchar:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -711,6 +712,8 @@ export const sv = {
   "dialog.copied": "Kopierad",
   "dialog.copiedDesc": "Innehållet finns i urklipp.",
   "dialog.copiedSecret": "Hemligheten finns i urklipp — rensas efter 30 s.",
+  "dialog.copiedSecretReturn": "Om fönstret inte är aktivt då rensas det när du kommer tillbaka.",
+  "dialog.clipboardCleared": "Urklipp rensat",
   "dialog.clipboardError": "Kunde inte kopiera",
   "dialog.masked": "Klicka på \"Visa\"",
   "dialog.whySecret": "Varför markerad som hemlig:",
@@ -992,7 +995,6 @@ export const da = {
   "card.revealHint": "klik for at afsløre",
   "card.tagFilterAria": "Filtrér efter tag {tag}",
   "card.fetchError": "Kunne ikke indlæse note",
-  "card.copiedSecretDesc": "Hemmeligheden er i udklipsholderen. Ryd den efter brug.",
   "card.aiReason": "Hvorfor den matcher:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -1007,6 +1009,8 @@ export const da = {
   "dialog.copied": "Kopieret",
   "dialog.copiedDesc": "Indholdet er i udklipsholderen.",
   "dialog.copiedSecret": "Hemmeligheden er i udklipsholderen — ryddes om 30 s.",
+  "dialog.copiedSecretReturn": "Hvis vinduet ikke er aktivt til den tid, ryddes den, når du vender tilbage.",
+  "dialog.clipboardCleared": "Udklipsholder ryddet",
   "dialog.clipboardError": "Kunne ikke kopiere",
   "dialog.masked": "Klik på \"Vis\"",
   "dialog.whySecret": "Hvorfor markeret som hemmelig:",
@@ -1288,7 +1292,6 @@ export const nb = {
   "card.revealHint": "klikk for å avsløre",
   "card.tagFilterAria": "Filtrer etter tag {tag}",
   "card.fetchError": "Kunne ikke laste notat",
-  "card.copiedSecretDesc": "Hemmeligheten ligger i utklippstavlen. Tøm den etter bruk.",
   "card.aiReason": "Hvorfor det matcher:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -1303,6 +1306,8 @@ export const nb = {
   "dialog.copied": "Kopiert",
   "dialog.copiedDesc": "Innholdet ligger i utklippstavlen.",
   "dialog.copiedSecret": "Hemmeligheten ligger i utklippstavlen — tømmes om 30 s.",
+  "dialog.copiedSecretReturn": "Hvis vinduet ikke er aktivt da, tømmes den når du kommer tilbake.",
+  "dialog.clipboardCleared": "Utklippstavlen er tømt",
   "dialog.clipboardError": "Kunne ikke kopiere",
   "dialog.masked": "Klikk på \"Vis\"",
   "dialog.whySecret": "Hvorfor markert som hemmelig:",
@@ -1584,7 +1589,6 @@ export const fi = {
   "card.revealHint": "napsauta paljastaaksesi",
   "card.tagFilterAria": "Suodata tunnisteen {tag} mukaan",
   "card.fetchError": "Muistiinpanon lataus epäonnistui",
-  "card.copiedSecretDesc": "Salaisuus on leikepöydällä. Tyhjennä se käytön jälkeen.",
   "card.aiReason": "Miksi täsmää:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -1599,6 +1603,8 @@ export const fi = {
   "dialog.copied": "Kopioitu",
   "dialog.copiedDesc": "Sisältö on leikepöydällä.",
   "dialog.copiedSecret": "Salaisuus on leikepöydällä — tyhjennetään 30 s kuluttua.",
+  "dialog.copiedSecretReturn": "Jos tämä ikkuna ei ole silloin aktiivinen, leikepöytä tyhjennetään, kun palaat.",
+  "dialog.clipboardCleared": "Leikepöytä tyhjennetty",
   "dialog.clipboardError": "Kopiointi epäonnistui",
   "dialog.masked": "Napsauta \"Näytä\"",
   "dialog.whySecret": "Miksi merkitty salaiseksi:",
@@ -1880,7 +1886,6 @@ export const is = {
   "card.revealHint": "smelltu til að afhjúpa",
   "card.tagFilterAria": "Sía eftir merki {tag}",
   "card.fetchError": "Tókst ekki að hlaða minnispunkt",
-  "card.copiedSecretDesc": "Leyndarmál er í klippispjaldi. Hreinsaðu það eftir notkun.",
   "card.aiReason": "Hvers vegna samsvarar:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -1895,6 +1900,8 @@ export const is = {
   "dialog.copied": "Afritað",
   "dialog.copiedDesc": "Efni er í klippispjaldi.",
   "dialog.copiedSecret": "Leyndarmál er í klippispjaldi — verður hreinsað eftir 30 s.",
+  "dialog.copiedSecretReturn": "Ef þessi gluggi er ekki virkur þá verður það hreinsað þegar þú kemur aftur.",
+  "dialog.clipboardCleared": "Klippispjald hreinsað",
   "dialog.clipboardError": "Tókst ekki að afrita",
   "dialog.masked": "Smelltu á \"Sýna\"",
   "dialog.whySecret": "Hvers vegna merkt sem leyndarmál:",
@@ -2176,7 +2183,6 @@ export const cs = {
   "card.revealHint": "klikněte pro odhalení",
   "card.tagFilterAria": "Filtrovat podle štítku {tag}",
   "card.fetchError": "Poznámku se nepodařilo načíst",
-  "card.copiedSecretDesc": "Tajnost je ve schránce. Smažte ji po použití.",
   "card.aiReason": "Proč odpovídá:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -2191,6 +2197,8 @@ export const cs = {
   "dialog.copied": "Zkopírováno",
   "dialog.copiedDesc": "Obsah je ve schránce.",
   "dialog.copiedSecret": "Tajnost je ve schránce — bude smazána za 30 s.",
+  "dialog.copiedSecretReturn": "Pokud toto okno nebude aktivní, schránka se vymaže po vašem návratu.",
+  "dialog.clipboardCleared": "Schránka vymazána",
   "dialog.clipboardError": "Kopírování selhalo",
   "dialog.masked": "Klikněte na \"Zobrazit\"",
   "dialog.whySecret": "Proč označeno jako tajné:",
@@ -2472,7 +2480,6 @@ export const sk = {
   "card.revealHint": "kliknite pre odhalenie",
   "card.tagFilterAria": "Filtrovať podľa štítku {tag}",
   "card.fetchError": "Poznámku sa nepodarilo načítať",
-  "card.copiedSecretDesc": "Tajnosť je v schránke. Vymažte ju po použití.",
   "card.aiReason": "Prečo zodpovedá:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -2487,6 +2494,8 @@ export const sk = {
   "dialog.copied": "Skopírované",
   "dialog.copiedDesc": "Obsah je v schránke.",
   "dialog.copiedSecret": "Tajnosť je v schránke — bude vymazaná o 30 s.",
+  "dialog.copiedSecretReturn": "Ak toto okno nebude aktívne, schránka sa vymaže po vašom návrate.",
+  "dialog.clipboardCleared": "Schránka vymazaná",
   "dialog.clipboardError": "Kopírovanie zlyhalo",
   "dialog.masked": "Kliknite na \"Zobraziť\"",
   "dialog.whySecret": "Prečo označené ako tajné:",
@@ -2768,7 +2777,6 @@ export const hu = {
   "card.revealHint": "kattints a felfedéshez",
   "card.tagFilterAria": "Szűrés {tag} címkére",
   "card.fetchError": "Jegyzet betöltése sikertelen",
-  "card.copiedSecretDesc": "A titok a vágólapon van. Töröld használat után.",
   "card.aiReason": "Miért egyezik:",
 
   // ── Note dialog ─────────────────────────────────────────────────────────
@@ -2783,6 +2791,8 @@ export const hu = {
   "dialog.copied": "Másolva",
   "dialog.copiedDesc": "A tartalom a vágólapon van.",
   "dialog.copiedSecret": "A titok a vágólapon van — 30 s múlva törlődik.",
+  "dialog.copiedSecretReturn": "Ha ez az ablak akkor nem aktív, a visszatéréskor törlődik.",
+  "dialog.clipboardCleared": "Vágólap törölve",
   "dialog.clipboardError": "Másolás sikertelen",
   "dialog.masked": "Kattints a \"Mutat\"-ra",
   "dialog.whySecret": "Miért titkosként jelölve:",
