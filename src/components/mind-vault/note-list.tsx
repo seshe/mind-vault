@@ -11,10 +11,9 @@ import { NoteCard } from '@/components/mind-vault/note-card'
 import { EmptyState } from '@/components/mind-vault/empty-state'
 import { useI18n } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
+import type { SortKey } from '@/lib/note-query'
 import type { ListItemNote } from '@/lib/types'
 import type { SearchMode } from '@/components/mind-vault/search-bar'
-
-export type SortKey = 'newest' | 'oldest' | 'type' | 'title'
 
 interface NoteListProps {
   mode: SearchMode
@@ -84,13 +83,14 @@ export function NoteList({
   // ---- Manual list query (paginated via infinite scroll) ----
   const PAGE_SIZE = 20
   const listQuery = useInfiniteQuery<ListResponse>({
-    queryKey: ['notes', { q, type, tag, collection: collectionId }],
+    queryKey: ['notes', { q, type, tag, collection: collectionId, sort }],
     queryFn: async ({ pageParam }) => {
       const params = new URLSearchParams()
       if (q) params.set('q', q)
       if (type) params.set('type', type)
       if (tag) params.set('tag', tag)
       if (collectionId) params.set('collection', collectionId)
+      params.set('sort', sort)
       params.set('limit', String(PAGE_SIZE))
       params.set('offset', String(pageParam))
       const res = await fetch(`/api/notes?${params.toString()}`, {
@@ -136,12 +136,12 @@ export function NoteList({
 
   // ---- AI search query ----
   const aiSearchQuery = useQuery<SearchResponse>({
-    queryKey: ['notes-search', aiQuery],
+    queryKey: ['notes-search', aiQuery, { type, tag, collection: collectionId }],
     queryFn: async () => {
       const res = await fetch('/api/notes/search', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: aiQuery, lang }),
+        body: JSON.stringify({ query: aiQuery, lang, type, tag, collectionId }),
         cache: 'no-store',
       })
       if (!res.ok) {
@@ -157,6 +157,8 @@ export function NoteList({
       return res.json()
     },
     enabled: mode === 'ai' && aiQuery.trim().length > 0,
+    // A failed model call can take a minute; let the user decide to repeat it.
+    retry: false,
   })
 
   const listRef = React.useRef<HTMLDivElement>(null)
@@ -169,7 +171,7 @@ export function NoteList({
       )
     }
 
-    if (aiSearchQuery.isPending) {
+    if (aiSearchQuery.isPending || (aiSearchQuery.isError && aiSearchQuery.isFetching)) {
       return (
         <div className="space-y-3">
           <div className="flex items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4">
@@ -189,7 +191,7 @@ export function NoteList({
     if (aiSearchQuery.isError) {
       return (
         <div className="rounded-md border border-destructive/30 bg-destructive/5 px-4 py-6 text-sm text-destructive">
-          {t('list.aiError', { error: aiSearchQuery.error?.message ?? '' })}
+          {t('list.aiError', { error: t(aiSearchQuery.error?.message ?? '') })}
         </div>
       )
     }
@@ -257,37 +259,15 @@ export function NoteList({
   if (listQuery.isError) {
     return (
       <div className="rounded-md border border-destructive/30 bg-destructive/5 px-4 py-6 text-sm text-destructive">
-        {t('list.error', { error: listQuery.error?.message ?? '' })}
+        {t('list.error', { error: t(listQuery.error?.message ?? '') })}
       </div>
     )
   }
 
   // Accumulate all loaded pages.
-  const rawNotes = (listQuery.data?.pages ?? []).flatMap((p) => p.notes)
+  const notes = (listQuery.data?.pages ?? []).flatMap((p) => p.notes)
   const total = listQuery.data?.pages?.[0]?.total ?? 0
   const hasMore = listQuery.hasNextPage
-
-  // Client-side sort on the loaded subset. For 'newest' (default) the API
-  // already returns newest-first per page, so no re-sort needed.
-  const notes = (() => {
-    switch (sort) {
-      case 'oldest':
-        return [...rawNotes].sort(
-          (a, b) =>
-            new Date(a.createdAt).getTime() -
-            new Date(b.createdAt).getTime()
-        )
-      case 'type':
-        return [...rawNotes].sort(
-          (a, b) => a.type.localeCompare(b.type) || a.title.localeCompare(b.title)
-        )
-      case 'title':
-        return [...rawNotes].sort((a, b) => a.title.localeCompare(b.title, 'uk'))
-      case 'newest':
-      default:
-        return rawNotes
-    }
-  })()
 
   if (notes.length === 0) {
     const variant =
@@ -336,7 +316,7 @@ export function NoteList({
             ) : (
               <>
                 <ChevronDown className="size-3.5" />
-                {t('list.loadMore', { loaded: rawNotes.length, total })}
+                {t('list.loadMore', { loaded: notes.length, total })}
               </>
             )}
           </Button>

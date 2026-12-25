@@ -5,7 +5,8 @@ import { db } from "@/lib/db";
 import { detectSensitive } from "@/lib/classifier";
 import { classifyNonSensitive, classifySensitiveFromDescription, localSensitiveMetadata } from "@/lib/ai";
 import { encrypt, encryptInline } from "@/lib/crypto";
-import { buildCreateInput, getExistingTagNames, invalidateTagsCache, readListDescription, toDbNote, toListNote } from "@/lib/notes";
+import { buildCreateInput, getExistingTagNames, invalidateTagsCache, parseTags, readListDescription, toDbNote, toListNote } from "@/lib/notes";
+import { buildNoteWhere, hasTag, matchesText, parseSortKey, sortNotes } from "@/lib/note-query";
 import { isPublicType, isSensitiveType } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -215,18 +216,21 @@ export async function POST(req: Request) {
 
 // ---------------------------------------------------------------------------
 // GET /api/notes — list with filters + pagination
-// Query: q (substring), type (exact), tag (exact), sensitive (true|false),
+// Query: q (substring; content is searched in public notes only), type (exact), tag (exact), sensitive (true|false),
 //        collection (collection ID — filters to notes in that collection),
+//        sort (newest | oldest | type | title),
 //        limit (default 20, max 100), offset (default 0)
 // Returns: { notes, total, hasMore }
 // ---------------------------------------------------------------------------
 export async function GET(req: Request) {
   const url = new URL(req.url);
-  const q = url.searchParams.get("q")?.trim().toLowerCase() ?? "";
+  const q = url.searchParams.get("q")?.trim() ?? "";
   const type = url.searchParams.get("type")?.trim() || null;
   const tag = url.searchParams.get("tag")?.trim() || null;
   const sensitiveParam = url.searchParams.get("sensitive");
   const collectionId = url.searchParams.get("collection")?.trim() || null;
+
+  const sort = parseSortKey(url.searchParams.get("sort"));
 
   // Pagination params.
   const limitRaw = parseInt(url.searchParams.get("limit") ?? "20", 10);
@@ -234,48 +238,32 @@ export async function GET(req: Request) {
   const limit = Math.max(1, Math.min(100, isNaN(limitRaw) ? 20 : limitRaw));
   const offset = Math.max(0, isNaN(offsetRaw) ? 0 : offsetRaw);
 
-  // Build Prisma where for type / isSensitive / collection (indexed).
-  const where: {
-    type?: string;
-    isSensitive?: boolean;
-    collections?: { some: { collectionId: string } };
-  } = {};
-  if (type) where.type = type;
-  if (sensitiveParam === "true") where.isSensitive = true;
-  else if (sensitiveParam === "false") where.isSensitive = false;
-  if (collectionId) where.collections = { some: { collectionId } };
-
   const rows = await db.note.findMany({
-    where,
-    orderBy: { createdAt: "desc" },
+    where: buildNoteWhere({
+      type,
+      sensitive:
+        sensitiveParam === "true" ? true : sensitiveParam === "false" ? false : null,
+      collectionId,
+    }),
     include: { collections: { select: { collectionId: true } } },
   });
 
-  // Filter by `q` (substring across title/description/summary/tags/keywords,
-  // case-insensitive) and by `tag` (exact, case-insensitive) in JS.
-  const filtered = rows.filter((row) => {
-    if (tag) {
-      const tags = JSON.parse(row.tags || "[]") as unknown;
-      const tagList = Array.isArray(tags)
-        ? tags.map((t) => String(t).toLowerCase())
-        : [];
-      if (!tagList.includes(tag.toLowerCase())) return false;
-    }
-    if (q) {
-      const hay = [
-        row.title,
-        readListDescription(row) ?? "",
-        row.summary ?? "",
-        row.tags,
-        row.keywords,
-        row.type,
-      ]
-        .join(" ")
-        .toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
+  const filtered = sortNotes(
+    rows.filter((row) => {
+      const tags = parseTags(row.tags);
+      if (tag && !hasTag(tags, tag)) return false;
+      return matchesText(
+        row,
+        {
+          description: readListDescription(row),
+          tags,
+          keywords: parseTags(row.keywords),
+        },
+        q
+      );
+    }),
+    sort
+  );
 
   const total = filtered.length;
   const page = filtered.slice(offset, offset + limit);

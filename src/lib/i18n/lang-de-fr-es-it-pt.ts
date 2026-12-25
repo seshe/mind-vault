@@ -195,6 +195,7 @@ export const de = {
   "list.aiThinking": "AI denkt nach…",
   "list.fetchError": "Notizenliste konnte nicht geladen werden",
   "list.aiFetchError": "Fehler bei der AI-Suche",
+  "list.aiBadAnswer": "das Modell lieferte eine unlesbare Antwort, bitte erneut versuchen",
   "list.aiError": "AI-Suche fehlgeschlagen: {error}",
   "list.aiAnswer": "AI-Antwort",
 
@@ -487,6 +488,7 @@ export const fr = {
   "list.aiThinking": "L'AI réfléchit…",
   "list.fetchError": "Échec du chargement de la liste des notes",
   "list.aiFetchError": "Erreur de recherche AI",
+  "list.aiBadAnswer": "le modèle a renvoyé une réponse illisible, réessayez",
   "list.aiError": "Échec de la recherche AI : {error}",
   "list.aiAnswer": "Réponse de l'AI",
 
@@ -779,6 +781,7 @@ export const es = {
   "list.aiThinking": "La AI está pensando…",
   "list.fetchError": "No se pudo cargar la lista de notas",
   "list.aiFetchError": "Error de búsqueda AI",
+  "list.aiBadAnswer": "el modelo devolvió una respuesta ilegible, inténtelo de nuevo",
   "list.aiError": "Error en la búsqueda AI: {error}",
   "list.aiAnswer": "Respuesta de la AI",
 
@@ -1071,6 +1074,7 @@ export const it = {
   "list.aiThinking": "L'AI sta pensando…",
   "list.fetchError": "Impossibile caricare l'elenco delle note",
   "list.aiFetchError": "Errore ricerca AI",
+  "list.aiBadAnswer": "il modello ha restituito una risposta illeggibile, riprova",
   "list.aiError": "Ricerca AI non riuscita: {error}",
   "list.aiAnswer": "Risposta dell'AI",
 
@@ -1363,6 +1367,7 @@ export const pt = {
   "list.aiThinking": "A AI está a pensar…",
   "list.fetchError": "Não foi possível carregar a lista de notas",
   "list.aiFetchError": "Erro de pesquisa AI",
+  "list.aiBadAnswer": "o modelo devolveu uma resposta ilegível, tente novamente",
   "list.aiError": "Pesquisa AI falhou: {error}",
   "list.aiAnswer": "Resposta da AI",
 

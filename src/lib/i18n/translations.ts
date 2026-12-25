@@ -197,6 +197,7 @@ export const en = {
   "list.aiThinking": "AI is thinking…",
   "list.fetchError": "Failed to load notes list",
   "list.aiFetchError": "AI search error",
+  "list.aiBadAnswer": "the model returned an unreadable answer, try again",
   "list.aiError": "AI search failed: {error}",
   "list.aiAnswer": "AI response",
 
@@ -489,6 +490,7 @@ export const uk = {
   "list.aiThinking": "ШІ думає…",
   "list.fetchError": "Помилка завантаження списку",
   "list.aiFetchError": "Помилка AI пошуку",
+  "list.aiBadAnswer": "модель повернула незрозумілу відповідь, спробуйте ще раз",
   "list.aiError": "Не вдалося виконати AI пошук: {error}",
   "list.aiAnswer": "Відповідь ШІ",
 

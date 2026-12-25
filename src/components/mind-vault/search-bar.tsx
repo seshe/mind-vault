@@ -24,7 +24,7 @@ import {
 } from '@/components/mind-vault/type-badge'
 import { TagFilter } from '@/components/mind-vault/tag-filter'
 import { useI18n } from '@/lib/i18n'
-import type { SortKey } from '@/components/mind-vault/note-list'
+import type { SortKey } from '@/lib/note-query'
 
 export type SearchMode = 'ai' | 'manual'
 

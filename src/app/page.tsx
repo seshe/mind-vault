@@ -37,12 +37,13 @@ import {
   SearchBar,
   type SearchMode,
 } from '@/components/mind-vault/search-bar'
-import { NoteList, type SortKey } from '@/components/mind-vault/note-list'
+import { NoteList } from '@/components/mind-vault/note-list'
 import { NoteDialog } from '@/components/mind-vault/note-dialog'
 import { LlmSettings } from '@/components/mind-vault/llm-settings'
 import { BackupMenu } from '@/components/mind-vault/backup-menu'
 import { CollectionBar } from '@/components/mind-vault/collection-bar'
 
+import type { SortKey } from '@/lib/note-query'
 import type { ListItemNote } from '@/lib/types'
 
 function PageInner() {
@@ -138,7 +139,10 @@ function PageInner() {
   }
 
   function handleSearchSubmit() {
-    if (mode === 'ai') setAiQuery(q)
+    if (mode !== 'ai') return
+    // Submitting the same query again repeats the search, e.g. after an error.
+    if (q === aiQuery) qc.invalidateQueries({ queryKey: ['notes-search'] })
+    else setAiQuery(q)
   }
 
   // ---- selection handlers ----
