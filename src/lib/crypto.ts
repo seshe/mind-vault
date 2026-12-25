@@ -80,3 +80,35 @@ export function decrypt(content: string, iv: string): string {
   const plain = Buffer.concat([decipher.update(ciphertext), decipher.final()]);
   return plain.toString("utf8");
 }
+
+const INLINE_PREFIX = "enc:v1:";
+
+/** Encrypt into one self-contained string, for columns without an IV column. */
+export function encryptInline(plain: string): string {
+  if (!plain) return "";
+  const payload = encrypt(plain);
+  return `${INLINE_PREFIX}${payload.iv}:${payload.content}`;
+}
+
+/** Like `encryptInline`, but leaves an already encrypted value untouched. */
+export function sealInline(value: string | null): string | null {
+  if (!value) return null;
+  return isEncryptedInline(value) ? value : encryptInline(value);
+}
+
+/**
+ * Reverse of `encryptInline`. Values without the prefix are legacy plaintext
+ * and are returned as they are.
+ * @throws on auth failure (tampering / wrong key).
+ */
+export function decryptInline(value: string): string {
+  if (!isEncryptedInline(value)) return value;
+  const packed = value.slice(INLINE_PREFIX.length);
+  const separator = packed.indexOf(":");
+  if (separator < 1) return "";
+  return decrypt(packed.slice(separator + 1), packed.slice(0, separator));
+}
+
+export function isEncryptedInline(value: string): boolean {
+  return value.startsWith(INLINE_PREFIX);
+}

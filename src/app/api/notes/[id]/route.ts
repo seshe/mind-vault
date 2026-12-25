@@ -2,9 +2,11 @@
 
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { encrypt } from "@/lib/crypto";
-import { invalidateTagsCache, toDbNote } from "@/lib/notes";
-import { isNoteType, isSensitiveType } from "@/lib/types";
+import { deriveLocalTitle } from "@/lib/ai";
+import { decrypt, encrypt, encryptInline } from "@/lib/crypto";
+import { resolveNoteUpdate } from "@/lib/note-update";
+import { invalidateTagsCache, readDescription, toDbNote } from "@/lib/notes";
+import { isNoteType, type SensitiveType } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -54,6 +56,7 @@ export async function PATCH(req: Request, { params }: Params) {
     contentIv?: string | null;
     isSensitive?: boolean;
     reason?: string | null;
+    summary?: string | null;
   } = {};
 
   if (typeof b.title === "string" && b.title.trim()) {
@@ -84,88 +87,61 @@ export async function PATCH(req: Request, { params }: Params) {
     data.keywords = JSON.stringify(kws);
   }
 
-  // Determine effective sensitivity after the patch.
-  const typeWasPatched = typeof data.type === "string";
-  const newType = typeWasPatched ? data.type as string : existing.type;
-  const effectiveSensitive = typeWasPatched
-    ? isSensitiveType(newType)
-    : existing.isSensitive;
-
-  // Handle content update + (re-)encryption logic.
-  if (typeof b.content === "string") {
-    const newContent = b.content;
-    if (effectiveSensitive) {
-      const enc = encrypt(newContent);
-      data.content = enc.content;
-      data.contentIv = enc.iv;
-      data.isSensitive = true;
-    } else {
-      data.content = newContent;
-      data.contentIv = null;
-      data.isSensitive = false;
+  // Work on plaintext, then encrypt whatever the resolved note requires.
+  let currentContent = existing.content;
+  let currentDescription = existing.description;
+  if (existing.isSensitive) {
+    try {
+      if (!existing.contentIv) throw new Error("missing IV");
+      currentContent = decrypt(existing.content, existing.contentIv);
+      currentDescription = readDescription(existing);
+    } catch (err) {
+      console.error("[mindvault] note decrypt failed:", err);
+      return NextResponse.json(
+        { error: "Unable to decrypt the note with the configured MINDVAULT_KEY" },
+        { status: 500 }
+      );
     }
-  } else if (
-    // Type changed TO sensitive but content wasn't provided: re-encrypt the
-    // existing plaintext-in-memory content.
-    isSensitiveType(newType) &&
-    !existing.isSensitive &&
-    !existing.contentIv
-  ) {
-    const enc = encrypt(existing.content);
+  }
+
+  const next = resolveNoteUpdate(
+    {
+      type: existing.type,
+      isSensitive: existing.isSensitive,
+      content: currentContent,
+      description: currentDescription,
+    },
+    {
+      type: data.type,
+      content: typeof b.content === "string" ? b.content : undefined,
+      description: data.description,
+    }
+  );
+
+  data.type = next.type;
+  data.isSensitive = next.isSensitive;
+  if (next.isSensitive) {
+    const enc = encrypt(next.content);
     data.content = enc.content;
     data.contentIv = enc.iv;
-    data.isSensitive = true;
-  }
-
-  // Keep isSensitive flag in sync with the type when only type changed.
-  if (data.type && data.content === undefined && data.contentIv === undefined) {
-    if (isSensitiveType(newType) && !existing.isSensitive) {
-      // Promote to sensitive: encrypt existing content.
-      const enc = encrypt(existing.content);
-      data.content = enc.content;
-      data.contentIv = enc.iv;
-      data.isSensitive = true;
-    } else if (!isSensitiveType(newType) && existing.isSensitive) {
-      // Demote from sensitive: we cannot recover plaintext here without
-      // decrypting. Decrypt first, then store plaintext.
-      // (existing.content is ciphertext + existing.contentIv is the iv.)
-      try {
-        // Lazy import: `decrypt` is only needed on this rare demote path.
-        const { decrypt } = await import("@/lib/crypto");
-        if (existing.contentIv) {
-          const plain = decrypt(existing.content, existing.contentIv);
-          data.content = plain;
-          data.contentIv = null;
-          data.isSensitive = false;
-        }
-      } catch (err) {
-        console.error("[mindvault] demotion decrypt failed:", err);
-        return NextResponse.json(
-          { error: "Unable to decrypt the note with the configured MINDVAULT_KEY" },
-          { status: 500 }
-        );
-      }
-    }
-  }
-
-  // Reconcile `reason` with the final effective sensitivity so the dialog's
-  // "Чому позначено як секрет" section is always accurate after a PATCH:
-  //   - Promoted to sensitive (was public)   → reason = "позначено при редагуванні"
-  //   - Demoted from sensitive (now public)  → reason = null
-  //   - Already sensitive, content re-encrypted → keep existing reason
-  //   - Already sensitive, demoted then re-promoted → set fresh reason
-  const finalSensitive = data.isSensitive ?? existing.isSensitive;
-  if (finalSensitive) {
-    const wasSensitiveBefore = existing.isSensitive;
-    if (!wasSensitiveBefore) {
-      // This PATCH promoted the note to sensitive.
-      data.reason = `позначено як секрет при редагуванні (тип: ${newType})`;
-    }
-    // else: already sensitive → keep existing reason (don't overwrite).
+    data.description = next.description ? encryptInline(next.description) : null;
   } else {
-    // Not sensitive → reason must be null (no "why secret" to explain).
-    if (existing.isSensitive || existing.reason) {
-      data.reason = null;
+    data.content = next.content;
+    data.contentIv = null;
+    data.description = next.description;
+    data.reason = null;
+  }
+
+  if (next.promoted) {
+    data.reason =
+      next.detectedReason ??
+      `позначено як секрет при редагуванні (тип: ${next.type})`;
+    // Metadata generated while the note was public may quote the secret.
+    data.summary = null;
+    data.keywords = "[]";
+    const title = data.title ?? existing.title;
+    if (title.trim() === currentContent.slice(0, 60).trim()) {
+      data.title = deriveLocalTitle(next.type as SensitiveType, null);
     }
   }
 

@@ -4,8 +4,8 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { detectSensitive } from "@/lib/classifier";
 import { classifyNonSensitive, classifySensitiveFromDescription, localSensitiveMetadata } from "@/lib/ai";
-import { encrypt } from "@/lib/crypto";
-import { buildCreateInput, getExistingTagNames, invalidateTagsCache, toDbNote, toListNote } from "@/lib/notes";
+import { encrypt, encryptInline } from "@/lib/crypto";
+import { buildCreateInput, getExistingTagNames, invalidateTagsCache, readListDescription, toDbNote, toListNote } from "@/lib/notes";
 import { isPublicType, isSensitiveType } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -191,7 +191,8 @@ export async function POST(req: Request) {
       title,
       content,
       contentIv,
-      description: trimmedNote,
+      description:
+        isSensitive && trimmedNote ? encryptInline(trimmedNote) : trimmedNote,
       type,
       summary,
       tags,
@@ -263,7 +264,7 @@ export async function GET(req: Request) {
     if (q) {
       const hay = [
         row.title,
-        row.description ?? "",
+        readListDescription(row) ?? "",
         row.summary ?? "",
         row.tags,
         row.keywords,

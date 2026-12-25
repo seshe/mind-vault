@@ -293,7 +293,7 @@ function todayStr(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-function deriveLocalTitle(type: SensitiveType, note: string | null): string {
+export function deriveLocalTitle(type: SensitiveType, note: string | null): string {
   if (note && note.trim()) return note.trim().slice(0, 60);
   return `Секрет · ${type} · ${todayStr()}`;
 }

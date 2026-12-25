@@ -11,6 +11,7 @@
 // Returns { imported: number, skipped: number }.
 
 import { NextResponse } from "next/server";
+import { sealInline } from "@/lib/crypto";
 import { db } from "@/lib/db";
 import { isNoteType, isSensitiveType } from "@/lib/types";
 import { invalidateCollectionsCache, invalidateTagsCache } from "@/lib/notes";
@@ -123,7 +124,7 @@ export async function POST(req: Request) {
           title: title.slice(0, 300),
           content,
           contentIv,
-          description,
+          description: isSensitive ? sealInline(description) : description,
           type,
           summary,
           tags,

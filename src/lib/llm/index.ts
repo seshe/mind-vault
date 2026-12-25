@@ -11,7 +11,7 @@
 //   llm.openai.apiKey   — optional bearer token
 
 import { db } from "@/lib/db";
-import { decrypt, encrypt } from "@/lib/crypto";
+import { decryptInline, encryptInline } from "@/lib/crypto";
 import {
   DEFAULT_CONFIG,
   type LLMConfig,
@@ -20,25 +20,6 @@ import {
 } from "@/lib/llm/types";
 import { zaiProvider } from "@/lib/llm/zai-provider";
 import { createOpenAIProvider } from "@/lib/llm/openai-provider";
-
-
-const ENCRYPTED_SETTING_PREFIX = "enc:v1:";
-
-function encodeSecretSetting(value: string): string {
-  if (!value) return "";
-  const payload = encrypt(value);
-  return `${ENCRYPTED_SETTING_PREFIX}${payload.iv}:${payload.content}`;
-}
-
-function decodeSecretSetting(value: string): string {
-  if (!value.startsWith(ENCRYPTED_SETTING_PREFIX)) return value;
-  const packed = value.slice(ENCRYPTED_SETTING_PREFIX.length);
-  const separator = packed.indexOf(":");
-  if (separator < 1) return "";
-  const iv = packed.slice(0, separator);
-  const content = packed.slice(separator + 1);
-  return decrypt(content, iv);
-}
 
 const SETTING_KEYS = {
   provider: "llm.provider",
@@ -83,7 +64,7 @@ async function readConfigUncached(): Promise<LLMConfig> {
       DEFAULT_CONFIG.openaiModel;
     const storedApiKey = map.get(SETTING_KEYS.apiKey) ?? "";
     const openaiApiKey = storedApiKey
-      ? decodeSecretSetting(storedApiKey)
+      ? decryptInline(storedApiKey)
       : process.env.OPENAI_API_KEY || DEFAULT_CONFIG.openaiApiKey;
 
     return { provider, openaiBaseUrl, openaiModel, openaiApiKey };
@@ -163,7 +144,7 @@ export async function setLLMConfig(patch: Partial<LLMConfig>): Promise<void> {
     writes.push({ key: SETTING_KEYS.model, value: patch.openaiModel });
   }
   if (typeof patch.openaiApiKey === "string") {
-    writes.push({ key: SETTING_KEYS.apiKey, value: encodeSecretSetting(patch.openaiApiKey) });
+    writes.push({ key: SETTING_KEYS.apiKey, value: encryptInline(patch.openaiApiKey) });
   }
   if (writes.length === 0) return;
   for (const w of writes) {

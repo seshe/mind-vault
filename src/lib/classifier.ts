@@ -9,6 +9,7 @@ interface RuleHit {
   type: SensitiveType;
   score: number;
   reason: string;
+  isValue: boolean;
 }
 
 const TOKEN_PREFIX_PATTERNS: Array<{
@@ -29,7 +30,27 @@ const TOKEN_PREFIX_PATTERNS: Array<{
   { re: /\bAIza[0-9A-Za-z\-_]{20,}/, type: "api_key", label: "google API key" },
   { re: /\bxox[baprs]-[A-Za-z0-9-]+/, type: "token", label: "slack token" },
   { re: /\bglpat-[A-Za-z0-9_-]+/, type: "api_key", label: "gitlab PAT" },
+  { re: /\bghr_[A-Za-z0-9]{16,}/, type: "api_key", label: "github refresh token" },
+  { re: /\brk_live_[A-Za-z0-9_]+/, type: "api_key", label: "stripe restricted key" },
+  { re: /\bwhsec_[A-Za-z0-9+/=]{16,}/, type: "api_key", label: "webhook secret" },
+  // OpenAI / Anthropic / OpenRouter. A digit is required so that kebab-case
+  // names such as "sk-some-long-package-name" do not match.
+  { re: /\bsk-(?=[A-Za-z_-]*\d)[A-Za-z0-9_-]{20,}/, type: "api_key", label: "AI provider key" },
+  { re: /\bASIA[0-9A-Z]{12,}/, type: "api_key", label: "AWS temporary key" },
+  { re: /\bnpm_[A-Za-z0-9]{30,}/, type: "token", label: "npm token" },
+  { re: /\bhf_[A-Za-z0-9]{20,}/, type: "token", label: "hugging face token" },
+  { re: /\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}/, type: "token", label: "JWT" },
 ];
+
+// `\b` and `\w` only know ASCII letters, so Cyrillic words need explicit
+// \p{L} boundaries.
+const PIN_RE = /(?<![\p{L}\d])(?:pin|пін|cvv|cvc)(?!\p{L})[^\d\n]{0,15}\d{3,8}(?!\d)/iu;
+const LOGIN_PAIR_RE =
+  /(?<!\p{L})(?:login|username|логін\p{L}*)\s*[:=]?\s*\S+[\s,;/|]+(?=\S*\d)(?=\S*\p{L})\S{6,}/iu;
+const PASSWORD_VALUE_RE =
+  /(?<![\p{L}\d])(?:pass|pw|psw|passphrase|password|passwd|pwd|парол\p{L}*)\s*[:=]\s*\S{4,}/iu;
+const FILE_NAME_RE =
+  /^[\w./-]+\.(?:md|txt|json|ya?ml|toml|xml|html?|css|[jt]sx?|php|py|sh|sql|csv|pdf|docx?|xlsx?|png|jpe?g|svg|zip|log)$/i;
 
 const PRIVATE_KEY_BLOCK_RE = /-----BEGIN [A-Z ]*PRIVATE KEY-----/;
 
@@ -47,48 +68,51 @@ export function detectSensitive(
   const lower = text.toLowerCase();
   const hits: RuleHit[] = [];
 
+  // `add` records a found secret value, `addKeyword` only a word about secrets.
   const add = (type: SensitiveType, score: number, reason: string) =>
-    hits.push({ type, score, reason });
+    hits.push({ type, score, reason, isValue: true });
+  const addKeyword = (type: SensitiveType, score: number, reason: string) =>
+    hits.push({ type, score, reason, isValue: false });
 
   // password / пароль / passwd / pwd
-  if (/(password|пароль|passwd|pwd)/i.test(lower)) {
-    add("password", 6, "contains password keyword");
+  if (/(password|парол|passwd|passphrase|pwd)/i.test(lower)) {
+    addKeyword("password", 6, "contains password keyword");
   }
   // api key / apikey
-  if (/api[_\s-]?key|apikey/i.test(lower)) {
-    add("api_key", 6, "contains api_key keyword");
+  if (/api[_\s-]?(?:key|ключ)|ключ\p{L}*\s+(?:до\s+|від\s+)?api/iu.test(lower)) {
+    addKeyword("api_key", 6, "contains api_key keyword");
   }
   // client secret
   if (/client[_\s]?secret/i.test(lower)) {
-    add("api_key", 6, "contains client_secret keyword");
+    addKeyword("api_key", 6, "contains client_secret keyword");
   }
   // generic secret / секрет
   if (/(secret|секрет)/i.test(lower)) {
-    add("secret", 4, "contains secret keyword");
+    addKeyword("secret", 4, "contains secret keyword");
   }
   // bare token word
-  if (/\btoken\b/i.test(lower)) {
-    add("token", 4, "contains token keyword");
+  if (/\btoken\b|(?<!\p{L})токен/iu.test(lower)) {
+    addKeyword("token", 4, "contains token keyword");
   }
   // bearer
   if (/\bbearer\b/i.test(lower)) {
-    add("token", 4, "contains bearer keyword");
+    addKeyword("token", 4, "contains bearer keyword");
   }
   // private key (word form, EN + RU/UK)
-  if (/private[_\s]?key|приватн[ий]?\s+ключ/i.test(lower)) {
-    add("private_key", 8, "contains private_key keyword");
+  if (/private[_\s]?key|(?:приватн|закрит|секретн)\p{L}*\s+ключ/iu.test(lower)) {
+    addKeyword("private_key", 8, "contains private_key keyword");
   }
   // PEM private key block
   if (PRIVATE_KEY_BLOCK_RE.test(text)) {
     add("private_key", 8, "contains PEM private key block");
   }
   // credentials / облікові дані
-  if (/credentials|обліков[і]?\s+дані/i.test(lower)) {
-    add("credential", 4, "contains credentials keyword");
+  if (/credentials|обліков\p{L}*\s+дан/iu.test(lower)) {
+    addKeyword("credential", 4, "contains credentials keyword");
   }
   // mnemonic / seed phrase
   if (/mnemonic|seed\s*phrase|сид[-\s]?фраза/i.test(lower)) {
-    add("secret", 8, "contains mnemonic/seed phrase keyword");
+    addKeyword("secret", 8, "contains mnemonic/seed phrase keyword");
   }
 
   // Known token prefixes at line start (or anywhere — but prefixes are
@@ -99,8 +123,24 @@ export function detectSensitive(
     }
   }
 
-  // email:password-ish
-  if (/[\w.+-]+@[\w-]+\.[\w.-]+[:\s]+[^\s]{4,}/.test(text)) {
+  // "pass: x" / "пароль = x"
+  if (PASSWORD_VALUE_RE.test(text)) {
+    add("password", 6, "password assignment");
+  }
+  // PIN / CVV followed by digits
+  if (PIN_RE.test(text)) {
+    add("secret", 6, "PIN or CVV code");
+  }
+  // "login admin qwerty12"
+  if (LOGIN_PAIR_RE.test(text)) {
+    add("credential", 6, "looks like login and password");
+  }
+
+  // email:password-ish. After plain whitespace the next word must mix letters
+  // and digits, otherwise "write to bob@example.com tomorrow" would match.
+  if (
+    /[\w.+-]+@[\w-]+\.[\w.-]*\w(?:\s*[:;|/]\s*\S{4,}|\s+(?=\S*\d)(?=\S*[A-Za-z])\S{6,})/.test(text)
+  ) {
     add("credential", 6, "looks like email:password pair");
   }
   // URL with embedded creds
@@ -136,7 +176,8 @@ export function detectSensitive(
   if (
     isSingleToken &&
     !/^https?:\/\//i.test(trimmedRaw) &&
-    !/^[/~.]/.test(trimmedRaw)
+    !/^[/~.]/.test(trimmedRaw) &&
+    !FILE_NAME_RE.test(trimmedRaw)
   ) {
     const classes = [
       /[a-z]/.test(trimmedRaw),
@@ -191,7 +232,13 @@ export function detectSensitive(
     ? hits.map((h) => `${h.reason} (+${h.score})`).join("; ")
     : "no sensitive signals";
 
-  return { isSensitive, type: bestType, reason, score: totalScore };
+  return {
+    isSensitive,
+    type: bestType,
+    reason,
+    score: totalScore,
+    hasSecretValue: isSensitive && hits.some((h) => h.isValue),
+  };
 }
 
 /**
