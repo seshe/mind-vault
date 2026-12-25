@@ -21,7 +21,7 @@ import type {
   SearchIndexItem,
   SensitiveType,
 } from "@/lib/types";
-import { detectSensitive, inferTypeLocally } from "@/lib/classifier";
+import { detectSensitive, inferTypeLocally, isSafeSecretTitle } from "@/lib/classifier";
 import { getLLMProvider } from "@/lib/llm";
 
 // --- JSON parsing helper -------------------------------------------------
@@ -235,7 +235,8 @@ interface SensMeta {
 /**
  * Only call when sensitive AND a non-empty `note` exists. We re-run the
  * detector on `note` defensively — if the note ITSELF is sensitive (score
- * >= 5), we skip the LLM entirely and go fully local.
+ * >= 5), we skip the LLM entirely and go fully local. The description still
+ * becomes the title when it only mentions a secret and does not contain one.
  */
 export async function classifySensitiveFromDescription(
   type: SensitiveType,
@@ -245,7 +246,9 @@ export async function classifySensitiveFromDescription(
 ): Promise<SensMeta> {
   const noteCheck = detectSensitive(note);
   if (noteCheck.isSensitive) {
-    return localSensitiveMetadata(type, null, note);
+    // "password for the test mailbox" only names the secret: keep it as the
+    // title, otherwise the note gets a generic one and cannot be found.
+    return localSensitiveMetadata(type, isSafeSecretTitle(note) ? note : null, note);
   }
 
   const tagInstruction = existingTags && existingTags.length > 0
@@ -299,9 +302,9 @@ export function deriveLocalTitle(type: SensitiveType, note: string | null): stri
 }
 
 /**
- * Used when there is no safe description, or when the description itself is
- * sensitive. Never calls the LLM and never derives metadata from raw secret
- * content.
+ * Used when there is no description, or when the description itself is
+ * sensitive. Pass `note` only if it may be stored in plaintext. Never calls the
+ * LLM and never derives metadata from raw secret content.
  */
 export function localSensitiveMetadata(
   type: SensitiveType,
