@@ -57,10 +57,12 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import {
+  getTypeMeta,
   TypeBadge,
   PUBLIC_TYPE_OPTIONS,
   SENSITIVE_TYPE_OPTIONS,
 } from '@/components/mind-vault/type-badge'
+import { detectSensitive } from '@/lib/classifier'
 import type { Collection, FullNote, NoteType } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
@@ -166,6 +168,12 @@ export function NoteDialog({ noteId, open, onOpenChange, initialTab = 'view' }: 
   })
 
   const note = noteQuery.data
+  // A description that holds a secret value stays masked like the content.
+  const maskDescription =
+    !!note?.isSensitive &&
+    !revealed &&
+    !!note.description &&
+    detectSensitive(note.description).hasSecretValue
 
   // Hydrate edit form when the note loads (or reset when it unloads/changes).
   // Dependency on `note` (the data object) covers both the initial fetch and
@@ -214,7 +222,13 @@ export function NoteDialog({ noteId, open, onOpenChange, initialTab = 'view' }: 
     mutationFn: (patch: Parameters<typeof patchNote>[1]) =>
       patchNote(noteId as string, patch),
     onSuccess: (updated) => {
-      toast.success(t('edit.savedToast'), { description: updated.title })
+      toast.success(t('edit.savedToast'), {
+        // Tell the user when saving turned a public note into a secret.
+        description:
+          updated.isSensitive && !note?.isSensitive
+            ? t('capture.savedSensitive', { type: t(getTypeMeta(updated.type).labelKey) })
+            : updated.title,
+      })
       qc.invalidateQueries({ queryKey: ['note', noteId] })
       qc.invalidateQueries({ queryKey: ['notes'] })
       qc.invalidateQueries({ queryKey: ['notes-search'] })
@@ -324,7 +338,7 @@ export function NoteDialog({ noteId, open, onOpenChange, initialTab = 'view' }: 
             <TabsContent value="view" className="mt-3 space-y-3">
               {note.description && (
                 <blockquote className="border-l-2 border-border pl-3 text-sm italic text-muted-foreground break-words">
-                  {note.description}
+                  {maskDescription ? '••••••••' : note.description}
                 </blockquote>
               )}
 

@@ -11,7 +11,8 @@
 
 import type { Note as DbNote } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
-import { decrypt, maskValue } from "@/lib/crypto";
+import { detectSensitive } from "@/lib/classifier";
+import { decrypt, decryptInline, maskValue } from "@/lib/crypto";
 import type {
   Collection,
   FullNote,
@@ -42,6 +43,36 @@ export function parseTags(s: string | null): string[] {
 }
 
 /**
+ * Plaintext description of a row. Sensitive notes store it encrypted; rows
+ * saved by older versions may still hold plaintext, which is returned as is.
+ * @throws when the description cannot be decrypted with the current key.
+ */
+export function readDescription(
+  row: Pick<DbNote, "description" | "isSensitive">
+): string | null {
+  if (!row.description) return null;
+  return row.isSensitive ? decryptInline(row.description) : row.description;
+}
+
+/**
+ * Description for lists and search. Never throws, so that one unreadable note
+ * does not break the whole list, and hides a sensitive note's description when
+ * it holds a secret value itself.
+ */
+export function readListDescription(
+  row: Pick<DbNote, "id" | "description" | "isSensitive">
+): string | null {
+  try {
+    const description = readDescription(row);
+    if (!description || !row.isSensitive) return description;
+    return detectSensitive(description).hasSecretValue ? null : description;
+  } catch {
+    console.warn(`[mindvault] cannot decrypt the description of note ${row.id}`);
+    return null;
+  }
+}
+
+/**
  * Convert a Prisma `Note` row into a `FullNote` (with decrypted plaintext
  * content for sensitive rows). Only call this when the caller is about to
  * surface a single note to the user (detail view, edit, AI search match) —
@@ -59,7 +90,7 @@ export function toDbNote(row: DbNote): FullNote {
     id: row.id,
     title: row.title,
     content,
-    description: row.description ?? null,
+    description: readDescription(row),
     type: row.type as NoteType,
     summary: row.summary ?? null,
     tags: parseTags(row.tags),
@@ -88,7 +119,7 @@ export function toListNote(row: DbNote): ListItemNote {
   return {
     id: row.id,
     title: row.title,
-    description: row.description ?? null,
+    description: readListDescription(row),
     type: row.type as NoteType,
     summary: row.summary ?? null,
     tags: parseTags(row.tags),

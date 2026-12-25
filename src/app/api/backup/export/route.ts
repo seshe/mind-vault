@@ -9,6 +9,7 @@
 // Format: { version: 1, exportedAt: ISO, notes: Note[] }
 
 import { NextResponse } from "next/server";
+import { sealInline } from "@/lib/crypto";
 import { db } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -25,7 +26,8 @@ export async function GET() {
       title: r.title,
       content: r.content, // encrypted (base64) for sensitive; plaintext otherwise
       contentIv: r.contentIv,
-      description: r.description,
+      // Older rows may still hold a plaintext description; never export it.
+      description: r.isSensitive ? sealInline(r.description) : r.description,
       type: r.type,
       summary: r.summary,
       tags: r.tags, // JSON string in DB; keep as-is

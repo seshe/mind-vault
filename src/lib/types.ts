@@ -117,6 +117,7 @@ export interface Detection {
   type: SensitiveType; // best guess; "secret" if generic
   reason: string; // human-readable why
   score: number;
+  hasSecretValue: boolean; // an actual secret was found, not just a keyword
 }
 
 // A user-created collection (folder/tab for organizing notes).
