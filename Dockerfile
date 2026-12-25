@@ -15,7 +15,29 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && npm install --global "bun@${BUN_VERSION}"
 
 COPY package.json bun.lock ./
-RUN bun install --frozen-lockfile
+# better-sqlite3 downloads a prebuilt addon and compiles it when that fails.
+# Compiling needs node-gyp, which npm bundles, and the headers of this image.
+ENV npm_config_nodedir=/usr/local
+RUN ln -s /usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js \
+      /usr/local/bin/node-gyp
+
+# On slow networks a stalled download can block the install forever. Stop such
+# an attempt and start over; the cache mounts keep finished downloads, also
+# between builds. Loading the addon proves that its install script succeeded:
+# a repeated "bun install" does not run a failed script again.
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+    --mount=type=cache,target=/root/.npm \
+    for attempt in 1 2 3 4 5; do \
+      rm -rf node_modules; \
+      timeout --kill-after=10 300 \
+        bun install --frozen-lockfile --network-concurrency=8 --backend=copyfile \
+        && node -e 'const { createRequire } = require("node:module"); \
+             const Database = createRequire(require.resolve("@prisma/adapter-better-sqlite3"))("better-sqlite3"); \
+             new Database(":memory:").close();' \
+        && exit 0; \
+      echo "Dependency install attempt ${attempt} failed or timed out"; \
+    done; \
+    exit 1
 
 FROM node:${NODE_VERSION}-slim AS builder
 ARG BUN_VERSION
