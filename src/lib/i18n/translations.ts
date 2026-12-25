@@ -285,6 +285,8 @@ export const en = {
   "backup.importError": "Import error",
   "backup.ariaLabel": "Backup",
   "backup.skippedSuffix": ", skipped {count}",
+  "backup.duplicatesSuffix": ", already in the vault: {count}",
+  "backup.wrongKeySuffix": ", encrypted with a different key: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Language",
@@ -575,6 +577,8 @@ export const uk = {
   "backup.importError": "Помилка імпорту",
   "backup.ariaLabel": "Резервна копія",
   "backup.skippedSuffix": ", пропущено {count}",
+  "backup.duplicatesSuffix": ", уже є у сховищі: {count}",
+  "backup.wrongKeySuffix": ", зашифровано іншим ключем: {count}",
 
   // ── Language ────────────────────────────────────────────────────────────
   "lang.label": "Мова",

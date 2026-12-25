@@ -70,18 +70,29 @@ export function BackupMenu() {
         const d = await res.json().catch(() => ({}))
         throw new Error(d?.error || 'backup.importError')
       }
-      return (await res.json()) as { imported: number; skipped: number }
+      return (await res.json()) as {
+        imported: number
+        skipped: number
+        duplicates: number
+        wrongKey: number
+      }
     },
     onSuccess: (data) => {
-      const skipped = data.skipped
-        ? t('backup.skippedSuffix', { count: data.skipped })
-        : ''
-      toast.success(t('backup.imported'), {
+      const skipped = [
+        data.duplicates && t('backup.duplicatesSuffix', { count: data.duplicates }),
+        data.wrongKey && t('backup.wrongKeySuffix', { count: data.wrongKey }),
+        data.skipped && t('backup.skippedSuffix', { count: data.skipped }),
+      ]
+        .filter(Boolean)
+        .join('')
+      const notify = data.wrongKey || data.skipped ? toast.warning : toast.success
+      notify(t('backup.imported'), {
         description: t('backup.importedDesc', { imported: data.imported, skipped }),
       })
       qc.invalidateQueries({ queryKey: ['notes'] })
       qc.invalidateQueries({ queryKey: ['llm-config'] })
       qc.invalidateQueries({ queryKey: ['tags'] })
+      qc.invalidateQueries({ queryKey: ['collections'] })
       setConfirmOpen(false)
       setPendingFile(null)
     },
